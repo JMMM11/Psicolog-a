@@ -1,0 +1,214 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 52% 82% at 88% 35%, rgb(169 222 244 / 40%), transparent),
+    radial-gradient(ellipse 48% 50% at 6% 95%, rgb(220 230 251 / 42%), transparent),
+    var(--color-paper);
+}
+
+.layout {
+  display: grid;
+  align-items: center;
+  padding-block: 7rem 4rem;
+  gap: 3rem;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  margin-block: 1.5rem 2rem;
+  font-weight: 400;
+  font-size: clamp(2rem, 11.6vw, 4.5rem);
+  font-variation-settings: "SOFT" 45, "opsz" 80;
+  color: var(--color-navy-900);
+  letter-spacing: -0.028em;
+  word-spacing: .05em;
+  line-height: 1.04;
+}
+
+.underline {
+  position: absolute;
+  width: 104%;
+  left: -2%;
+  bottom: -.13em;
+  color: var(--color-aqua);
+  z-index: -1;
+}
+
+.scene {
+  position: relative;
+  justify-self: center;
+  width: min(78%, 25rem);
+  aspect-ratio: 1 / 1.06;
+  isolation: isolate;
+  --arch: 50% 50% 26% 3% / 45% 45% 23% 3%;
+}
+
+.scene::before, .scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.scene::before {
+  inset: 11% -15% -3% -6%;
+  rotate: -12deg;
+  background: linear-gradient(135deg, var(--color-aqua-100), var(--color-navy-100) 70%, var(--color-navy-200));
+  border-radius: 62% 38% 47% 53% / 63% 41% 59% 37%;
+}
+
+.scene::after {
+  inset: -2% -4% 3% 3%;
+  border: 1px solid var(--color-navy-600);
+  opacity: .5;
+  border-radius: var(--arch);
+  rotate: 4deg;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--arch);
+  background: var(--color-linen);
+  overflow: hidden;
+  box-shadow: 0 24px 52px -22px rgb(14 34 87 / 28%), -8px 8px 28px -20px rgb(28 63 148 / 25%);
+}
+
+.rays {
+  position: absolute;
+  width: 16%;
+  right: 0;
+  top: 1%;
+  color: var(--color-navy);
+  rotate: 3deg;
+}
+
+.branch {
+  position: absolute;
+  width: 35%;
+  aspect-ratio: 3 / 5;
+  right: -17%;
+  bottom: -4%;
+  background: url("/images/rama.svg") no-repeat center / contain;
+  rotate: -4deg;
+  filter: drop-shadow(0 6px 6px rgb(14 34 87 / 10%));
+  transform-origin: 15% 92%;
+}
+
+.seal {
+  position: absolute;
+  width: 26%;
+  left: -12%;
+  bottom: 8%;
+  rotate: -11deg;
+  border-radius: 50%;
+  color: var(--color-navy-700);
+  background: var(--color-paper);
+  box-shadow: 0 2px 4px rgb(14 34 87 / 8%), 0 12px 32px -6px rgb(14 34 87 / 20%);
+}
+
+.tide {
+  position: absolute;
+  z-index: -1;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(3rem, 6vw, 6rem);
+  color: var(--color-navy-50);
+}
+
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    padding-block: 8.5rem 6rem;
+    gap: 1.5rem;
+  }
+  .title { font-size: min(5.95vw, 4.625rem); }
+  .scene { width: 88%; aspect-ratio: .91; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy { animation: var(--animate-rise); }
+  .scene { animation: var(--animate-fade); }
+  .seal, .branch, .frame img { transition: transform 400ms var(--ease-out-soft); }
+  @media (hover: hover) {
+    .scene:hover .frame img { transform: scale(1.035); }
+    .scene:hover .seal { transform: rotate(11deg); }
+    .scene:hover .branch { transform: rotate(3deg); }
+  }
+}
+
+/* ---------- Capas extra de la escena ---------- */
+.orbit { /* plano trasero: órbita punteada */
+  position: absolute;
+  z-index: -2;
+  inset: -9% -9% -5% -12%;
+  color: rgb(43 95 217 / 28%);
+  overflow: visible;
+}
+.orbitDot { transform-origin: 100px 100px; }
+
+.detail { /* segunda foto: sobresale del marco por la derecha */
+  position: absolute;
+  z-index: 1;
+  right: -13%;
+  top: 24%;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--color-paper);
+  box-shadow: var(--shadow-lg);
+}
+
+.breath { /* primer plano: guía de respiración */
+  position: absolute;
+  z-index: 2;
+  left: -14%;
+  top: 16%;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem .75rem .75rem;
+  border-radius: 1rem;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgb(255 255 255 / 80%);
+}
+.breathRing {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-aqua-200) 0 38%, var(--color-aqua-100) 40% 100%);
+  scale: .7;
+}
+.breathRing::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgb(43 95 217 / 30%);
+}
+
+@media (max-width: 47.99rem) {
+  .detail, .orbit { display: none; }
+  .breath { left: -8%; top: 6%; padding: .5rem .75rem .5rem .5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .breathRing { animation: breathe 8s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .orbitDot { animation: orbit 28s linear infinite; }
+  @supports (animation-timeline: view()) {
+    .rays, .detail, .orbit { animation: hero-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .detail { animation-name: hero-parallax-far; }
+  }
+}
+@keyframes breathe { 0%, 100% { scale: .7; } 50% { scale: 1; } }
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes hero-parallax { to { translate: 0 -30px; } }
+@keyframes hero-parallax-far { to { translate: 0 -18px; } }

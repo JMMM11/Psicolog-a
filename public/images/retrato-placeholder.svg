@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="Ilustración del consultorio: un sillón junto a una ventana y una planta">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e5da"/>
+      <stop offset="1" stop-color="#e7cbb6"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf9f6" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fbf9f6" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#wall)"/>
+  <!-- ventana -->
+  <rect x="250" y="70" width="170" height="250" rx="85" fill="#edf3f0"/>
+  <rect x="262" y="82" width="146" height="226" rx="73" fill="url(#light)"/>
+  <path d="M335 82v226M262 200h146" stroke="#d9e6e0" stroke-width="6"/>
+  <!-- luz en el suelo -->
+  <path d="M210 470 300 330h140l-30 140z" fill="#fbf9f6" opacity=".35"/>
+  <!-- suelo -->
+  <rect y="470" width="480" height="130" fill="#d8b89f"/>
+  <path d="M0 470h480" stroke="#c89b7b" stroke-width="3"/>
+  <!-- sillón -->
+  <path d="M70 330c0-30 22-48 55-48h80c33 0 55 18 55 48v80H70z" fill="#3f6a5f"/>
+  <rect x="52" y="360" width="226" height="80" rx="28" fill="#355b51"/>
+  <rect x="86" y="380" width="160" height="40" rx="14" fill="#3f6a5f"/>
+  <path d="M84 440v38M246 440v38" stroke="#2c4b43" stroke-width="9" stroke-linecap="round"/>
+  <!-- cojín -->
+  <rect x="150" y="318" width="80" height="62" rx="20" fill="#c89b7b" transform="rotate(-8 190 349)"/>
+  <!-- mesa y taza -->
+  <rect x="300" y="420" width="90" height="10" rx="5" fill="#8c5d3f"/>
+  <path d="M312 430v44M378 430v44" stroke="#8c5d3f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M330 398h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#fbf9f6"/>
+  <!-- planta -->
+  <path d="M410 476h44l-6-56h-32z" fill="#8c5d3f"/>
+  <g fill="#3f6a5f">
+    <path d="M432 420c-30-40-60-50-80-46 6 26 34 46 80 46z"/>
+    <path d="M432 420c4-56 26-84 46-92 6 30-10 70-46 92z" opacity=".9"/>
+    <path d="M432 420c-12-60-2-104 14-122 16 28 12 84-14 122z" fill="#2c4b43"/>
+  </g>
+</svg>

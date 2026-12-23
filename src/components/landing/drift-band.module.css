@@ -1,0 +1,81 @@
+.section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  align-items: center;
+  overflow: clip;
+  padding-block: 3rem;
+  background: radial-gradient(ellipse at 95% 0%, var(--color-navy-50), transparent), var(--color-aqua-50);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.section[data-dragging] { cursor: grabbing; }
+.section:focus-visible { outline-offset: -4px; }
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-left: max(2rem, (100vw - 1136px) / 2);
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -.035em;
+  line-height: 1;
+  color: var(--color-navy-900);
+}
+
+.bands {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  transform: translate3d(-12.5%, 0, 0);
+  color: var(--color-navy-600);
+}
+
+.track + .track {
+  margin-left: -1.75em;
+  font-style: italic;
+  color: var(--color-aqua-700);
+}
+
+.track span {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.track span::after {
+  content: "";
+  width: .4em;
+  aspect-ratio: 1;
+  background: var(--color-aqua);
+  margin-inline: .55em;
+  clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%);
+}
+
+
+
+@media (max-width: 47.99rem) {
+  .section { grid-template-columns: 100%; gap: 1.5rem; }
+  .heading { flex-direction: row; align-items: center; justify-content: space-between; padding-inline: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section { cursor: default; }
+  .track span:not(:first-child), .track span::after { display: none; }
+  .bands { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-inline: 1rem; mask-image: none; }
+  .bands .track { margin: 0; transform: none !important; font-size: clamp(1.65rem, 4vw, 3rem); }
+}
