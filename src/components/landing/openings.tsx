@@ -13,9 +13,10 @@ export function Openings({ openings, service, today }: {
   if (!openings.length) return null;
 
   return (
-    <div data-landing-reveal className="mt-8 grid gap-4 rounded-xl border border-linen bg-sand p-4 sm:p-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-8">
+    <section aria-labelledby="openings-title" className="container-page pb-20 md:pb-28">
+    <div data-landing-reveal className="grid gap-4 rounded-xl border border-linen bg-sand p-4 sm:p-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-8">
       <div>
-        <h3 className="font-display text-2xl leading-tight text-navy-900">Próximas citas</h3>
+        <h2 id="openings-title" className="font-display text-2xl leading-tight text-navy-900">Próximas citas</h2>
         <p className="mt-2 text-sm text-muted">{service.name} · {service.durationMinutes} min</p>
       </div>
       <ul className="grid gap-2 sm:grid-cols-3">
@@ -35,5 +36,6 @@ export function Openings({ openings, service, today }: {
         ))}
       </ul>
     </div>
+    </section>
   );
 }

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { findNextOpenings, listServices } from "@/lib/agenda";
-import { Faq } from "@/components/landing/faq";
-import { Concerns } from "@/components/landing/concerns";
 import { DriftBand } from "@/components/landing/drift-band";
 import { Hero } from "@/components/landing/hero";
-import { Benefits, BookingCta, PracticeInfo } from "@/components/landing/home-sections";
+import { Benefits, PracticeInfo } from "@/components/landing/home-sections";
 import { JsonLd } from "@/components/landing/json-ld";
 import { Openings, type Opening } from "@/components/landing/openings";
-import { Services } from "@/components/landing/services";
 import { SiteShell } from "@/components/landing/site-shell";
 import { getClinicDate } from "@/components/lib/format";
 import { site } from "@/components/site-config";
@@ -52,12 +49,6 @@ export default async function HomePage() {
         addressCountry: site.address.country,
       },
       openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
-      makesOffer: services.map((service) => ({
-        "@type": "Offer",
-        price: service.price,
-        priceCurrency: "USD",
-        itemOffered: { "@type": "Service", name: service.name, description: service.description },
-      })),
     },
     { "@context": "https://schema.org", "@type": "WebSite", name: site.title, url: site.url, inLanguage: "es" },
   ];
@@ -67,14 +58,9 @@ export default async function HomePage() {
       <JsonLd data={structuredData} />
       <Hero />
       <Benefits />
-      <Concerns />
       <DriftBand />
       <PracticeInfo />
-      <Services services={services}>
-        {featured && <Openings openings={openings} service={featured} today={today} />}
-      </Services>
-      <BookingCta />
-      <Faq />
+      {featured && <Openings openings={openings} service={featured} today={today} />}
     </SiteShell>
   );
 }

@@ -4,8 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import detail from "../../../public/images/detalle-consulta.webp";
 import { PracticeIcon } from "./practice-icon";
 import { BookingLink } from "./booking-link";
-import { site } from "../site-config";
-import { Sunrise, Waves } from "./illustrations";
+import { Waves } from "./illustrations";
 
 const benefits = [
   { icon: "room", title: "Presencial o en línea", text: "En el consultorio de Ciudad de Panamá o por videollamada." },
@@ -34,9 +33,18 @@ export function Benefits() {
   );
 }
 
+const guide = [
+  { href: "/servicios", title: "Servicios y tarifas", text: "Terapia individual, de pareja y para adolescentes: duración y precio." },
+  { href: "/sobre-mi", title: "Sobre mí", text: "Mi formación, mi enfoque y cómo es trabajar conmigo." },
+  { href: "/recursos", title: "Recursos", text: "Guías gratuitas para preparar y aprovechar tus sesiones." },
+  { href: "/preguntas", title: "Preguntas frecuentes", text: "Confidencialidad, pagos, cancelaciones y sesiones en línea." },
+  { href: "/contacto", title: "Contacto", text: "Consultorio en Ciudad de Panamá, WhatsApp y correo." },
+];
+
+/** Índice de la web en la portada: una línea por página, sin repetir su contenido. */
 export function PracticeInfo() {
   return (
-    <section aria-labelledby="practice-title" className="container-page landing-section grid items-center gap-8 border-b border-linen md:grid-cols-[1fr_1.05fr] md:gap-16 lg:gap-24">
+    <section aria-labelledby="practice-title" className="container-page landing-section grid items-center gap-8 md:grid-cols-[1fr_1.05fr] md:gap-16 lg:gap-24">
       <div data-landing-reveal className="relative isolate mb-4 mr-4">
         <div aria-hidden className="absolute -inset-4 -z-10 translate-4 rounded-[48%_52%_34%_66%/55%_54%_46%_45%] bg-aqua-50" />
         <div className="overflow-hidden rounded-[8px_38%_8px_8px] shadow-lift">
@@ -52,30 +60,21 @@ export function PracticeInfo() {
         <Waves className="pointer-events-none absolute -bottom-8 -left-12 h-16 w-[85%] text-navy/30" />
       </div>
       <div data-landing-reveal>
-        <p className="eyebrow">{site.name} · {site.role}</p>
-        <h2 id="practice-title" className="landing-title mt-4 font-normal text-navy-900">Así trabajo <em className="text-navy">contigo</em></h2>
-        <p className="landing-copy mt-6 text-muted">En la primera sesión podemos empezar por un momento de tu semana. Me cuentas qué pasó, cómo lo viviste y qué te gustaría que fuera distinto. A partir de ahí acordamos un objetivo y cómo sabremos si avanzamos.</p>
-        <ul className="mt-6 max-w-md divide-y divide-linen border-y border-linen">
-          <li><Link className="row-link" href="/sobre-mi">Mi formación y enfoque <ArrowUpRight aria-hidden /></Link></li>
-          <li><Link className="row-link" href="/recursos">Guías gratuitas para tus sesiones <ArrowUpRight aria-hidden /></Link></li>
-          <li><Link className="row-link" href="/privacidad">Privacidad y confidencialidad <ArrowUpRight aria-hidden /></Link></li>
+        <h2 id="practice-title" className="landing-title font-normal text-navy-900">Conoce la <em className="text-navy">consulta</em></h2>
+        <p className="landing-copy mt-6 text-muted">Aquí tienes lo esencial. Cada tema tiene su propia página, para que vayas directo a lo que buscas.</p>
+        <ul className="mt-6 divide-y divide-linen border-y border-linen">
+          {guide.map(({ href, title, text }) => (
+            <li key={href}>
+              <Link className="row-link py-3" href={href}>
+                <span>
+                  <span className="block text-lg text-navy-900">{title}</span>
+                  <span className="mt-0.5 block text-sm font-normal text-muted">{text}</span>
+                </span>
+                <ArrowUpRight aria-hidden />
+              </Link>
+            </li>
+          ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function BookingCta() {
-  return (
-    <section aria-labelledby="booking-cta-title" className="coast relative isolate overflow-clip py-16 md:py-20">
-      <Waves className="pointer-events-none absolute -bottom-20 -right-12 -z-10 h-44 w-[76%] text-aqua-200/20" />
-      <div data-landing-reveal className="container-page grid gap-8 md:grid-cols-[1fr_auto] md:items-center lg:grid-cols-[auto_1fr_auto]">
-        <Sunrise className="hidden w-24 text-aqua-200 lg:block" />
-        <div>
-          <h2 id="booking-cta-title" className="landing-title font-normal text-white">Agenda tu <em>primera sesión</em></h2>
-          <p className="landing-copy mt-4 text-navy-100">Elige el tipo de sesión, la modalidad y un horario que te convenga.</p>
-        </div>
-        <BookingLink light />
       </div>
     </section>
   );

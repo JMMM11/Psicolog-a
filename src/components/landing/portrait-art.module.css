@@ -1,0 +1,52 @@
+/* Movimiento del retrato ilustrado de «Sobre mí»: despertar, parpadeo y respiración. */
+.head, .body, .open, .closed, .brows, .float { transform-box: fill-box; }
+.open { transform-origin: center; }
+.head { transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Llega con los ojos cerrados y los abre a los 1,2 s; después parpadea cada 5,5 s. */
+  .closed { animation: portrait-hide 180ms 1.2s ease-out both; }
+  .open {
+    animation:
+      portrait-wake 380ms 1.2s cubic-bezier(.2, .8, .2, 1) both,
+      portrait-blink 5.5s 3.4s ease-in-out infinite;
+  }
+  .brows { animation: portrait-lift 600ms 1.15s cubic-bezier(.2, .8, .2, 1) both; }
+  .head { animation: portrait-sway 7s ease-in-out infinite; }
+  .body { animation: portrait-breathe 7s ease-in-out infinite; }
+  .float { animation: portrait-float 11s ease-in-out infinite; }
+}
+
+/* La mirada sigue al puntero (variables de portrait-art.tsx). Se suma a las animaciones sin pisarlas. */
+.pupils { translate: calc(var(--look-x, 0) * 4.6px) calc(var(--look-y, 0) * 2.6px); }
+@media (prefers-reduced-motion: no-preference) {
+  .head {
+    translate: calc(var(--look-x, 0) * 3px) calc(var(--look-y, 0) * 2px);
+    rotate: calc(var(--look-x, 0) * 2.5deg);
+  }
+}
+
+/* Sin movimiento: ojos abiertos y quieta; solo las pupilas acompañan al puntero. */
+@media (prefers-reduced-motion: reduce) {
+  .closed { opacity: 0; }
+}
+
+@keyframes portrait-hide { to { opacity: 0; } }
+@keyframes portrait-wake { from { transform: scaleY(.06); } to { transform: scaleY(1); } }
+@keyframes portrait-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93% { transform: scaleY(.08); }
+}
+@keyframes portrait-lift { from { transform: translateY(3px); } to { transform: translateY(0); } }
+@keyframes portrait-sway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2.5px) rotate(-1.2deg); }
+}
+@keyframes portrait-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.008); }
+}
+@keyframes portrait-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-8px, 6px); }
+}

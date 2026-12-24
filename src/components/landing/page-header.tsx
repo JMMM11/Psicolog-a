@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
 import { MapPin } from "lucide-react";
 import { JsonLd } from "./json-ld";
 import { site } from "../site-config";
-import { PortraitArt, QuestionsArt, Seal } from "./illustrations";
+import { QuestionsArt, Seal } from "./illustrations";
+import { PortraitArt } from "./portrait-art";
 import styles from "./page-header.module.css";
 
 /** Cada página interna tiene su propia imagen, recorte y luz; las páginas de trámite van sin imagen. */

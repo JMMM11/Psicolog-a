@@ -42,40 +42,6 @@ export function Waves({ className }: { className?: string }) {
 }
 
 /** Retrato ilustrado de la psicóloga (sustituir por su foto real). Busto, mirada tranquila, en la paleta del sitio. */
-export function PortraitArt({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 400 500" className={className}>
-      <rect width="400" height="500" fill="var(--color-aqua-100)" />
-      <circle cx="300" cy="120" r="70" fill="var(--color-aqua-200)" opacity=".6" />
-      <path d="M0 410Q120 380 200 400T400 390V500H0Z" fill="var(--color-navy-100)" />
-      {/* pelo de atrás */}
-      <path d="M118 210C96 120 150 70 205 70s114 44 92 150c-6 34 4 70 22 104-38 16-80 14-110 2-34 14-78 12-112-4 22-36 28-74 21-112Z" fill="#1b2438" />
-      {/* cuello y hombros */}
-      <path d="M178 270h44v52h-44z" fill="#d9a988" />
-      <path d="M58 500c4-92 52-150 142-158 90 8 138 66 142 158Z" fill="var(--color-navy)" />
-      <path d="M150 352l50 58 50-58c-16-8-32-11-50-11s-34 3-50 11Z" fill="var(--color-paper)" />
-      <path d="M176 344l24 30 24-30" fill="none" stroke="#d9a988" strokeWidth="18" strokeLinejoin="round" />
-      <path d="M96 420q26 30 30 80M304 420q-26 30-30 80" fill="none" stroke="var(--color-navy-700)" strokeWidth="3" strokeLinecap="round" opacity=".5" />
-      {/* cara */}
-      <ellipse cx="200" cy="200" rx="64" ry="78" fill="#e8bd9d" />
-      <ellipse cx="137" cy="205" rx="10" ry="16" fill="#e0b090" />
-      <ellipse cx="263" cy="205" rx="10" ry="16" fill="#e0b090" />
-      <circle cx="137" cy="228" r="5" fill="var(--color-aqua)" />
-      <circle cx="263" cy="228" r="5" fill="var(--color-aqua)" />
-      {/* flequillo */}
-      <path d="M134 196c-4-62 30-98 74-96 44 2 70 36 62 92-24-10-46-30-58-58-12 34-44 56-78 62Z" fill="#1b2438" />
-      {/* rasgos: ojos cerrados, sonrisa leve */}
-      <g fill="none" stroke="#3a2a26" strokeWidth="3" strokeLinecap="round">
-        <path d="M168 206q10 7 20 0M212 206q10 7 20 0" />
-        <path d="M186 244q14 10 28 0" />
-        <path d="M200 214q-4 14 2 18" strokeWidth="2" opacity=".5" />
-      </g>
-      <circle cx="166" cy="230" r="11" fill="#e79c8c" opacity=".35" />
-      <circle cx="234" cy="230" r="11" fill="#e79c8c" opacity=".35" />
-    </svg>
-  );
-}
-
 /** Dos globos de conversación con una pregunta: para la página de preguntas frecuentes. */
 export function QuestionsArt({ className }: { className?: string }) {
   return (

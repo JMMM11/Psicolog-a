@@ -192,6 +192,11 @@
   .visual { grid-column: 8 / span 5; width: 100%; max-width: 24rem; margin-bottom: -4rem; }
   .questions { grid-column: 8 / span 5; max-width: none; margin-bottom: -2rem; }
   .portrait { max-width: 25rem; }
+  /* Sobre mí: retrato a la izquierda, texto a la derecha. */
+  .header[data-visual="sobre-mi"] .visual { grid-column: 1 / span 5; grid-row: 1; justify-self: start; }
+  .header[data-visual="sobre-mi"] .copy { grid-column: 7 / span 6; grid-row: 1; align-self: center; padding-bottom: 0; }
+  .header[data-visual="sobre-mi"] .seal { left: auto; right: -12%; rotate: 9deg; }
+  .header[data-visual="sobre-mi"] .branch { right: auto; left: -16%; scale: -1 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
