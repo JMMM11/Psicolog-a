@@ -408,10 +408,6 @@ dialog[open] { animation: var(--animate-pop); }
 .shutter > span { flex: 1; background: var(--color-navy-900); box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.08); transform-origin: center; transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1); transition-delay: calc(var(--i) * 90ms + 120ms); }
 html:not(.js) .shutter, .is-in > .shutter > span, .is-in .shutter > span { transform: scaleX(0); }
 
-/* ---------- Texto enmascarado del pie (receta "masked type") ---------- */
-.wordmark { position: relative; display: block; white-space: nowrap; font-family: var(--font-display); font-size: clamp(3.6rem, 15.2vw, 15.5rem); line-height: 0.82; letter-spacing: -0.055em; color: transparent; -webkit-text-stroke: 1px rgb(185 205 246 / 0.35); }
-.wordmark-fill { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 0; background: url("/images/consultorio-editorial.webp") center 55% / cover; -webkit-background-clip: text; background-clip: text; clip-path: inset(calc((1 - var(--reveal, 1)) * 100%) 0 0 0); }
-.wordmark-edge { position: absolute; left: 0; right: 0; height: 2px; background: var(--color-aqua); bottom: calc(var(--reveal, 1) * 100%); opacity: calc((1 - var(--reveal, 1)) * 4); }
 @media (prefers-reduced-motion: reduce) { .shutter { display: none; } }
 
 /* ---------- Nav inferior del teléfono ---------- */
