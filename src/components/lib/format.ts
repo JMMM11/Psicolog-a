@@ -1,7 +1,7 @@
 import type { AppointmentStatus } from "@/types";
 import type { BadgeTone } from "../ui/badge";
 
-export { getClinicDate } from "@/lib/utils";
+export { bookingCode, getClinicDate } from "@/lib/utils";
 
 const priceFmt = new Intl.NumberFormat("es-PA", { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 2, minimumFractionDigits: 0 });
 /** "$55" o "$55.50": más legible que "USD 55.00" para precios de sesión. */
@@ -70,34 +70,11 @@ export const statusMeta: Record<AppointmentStatus, { label: string; tone: BadgeT
   cancelled: { label: "Cancelada", tone: "neutral" },
 };
 
-/** Código legible a partir del id de la cita. */
-export function bookingCode(id: string): string {
-  const clean = id.replace(/[^a-z0-9]/gi, "").toUpperCase();
-  return `AV-${clean.slice(0, 4)}-${clean.slice(4, 8)}`;
-}
 
 export function initials(name: string): string {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
 }
 
-/* ---------- Modalidad ----------
- * TODO(CODEX): el esquema de reserva no tiene `modality` ("presencial" | "online").
- * Propuesta: añadir `modality` a `Appointment` (types/index.ts) y a `bookingSchema`.
- * Fallback temporal: la guardamos como primera línea de `notes` y la leemos aquí.
- */
-export type Modality = "presencial" | "online";
-export const modalityLabel: Record<Modality, string> = { presencial: "Presencial", online: "En línea" };
-const MODALITY_PREFIX = "Modalidad: ";
-
-export function encodeNotes(modality: Modality, reason?: string): string {
-  const text = reason?.trim();
-  return `${MODALITY_PREFIX}${modalityLabel[modality]}${text ? `\n${text}` : ""}`;
-}
-
-export function parseNotes(notes?: string): { modality: Modality | null; reason: string } {
-  if (!notes?.startsWith(MODALITY_PREFIX)) return { modality: null, reason: notes ?? "" };
-  const [first = "", ...rest] = notes.split("\n");
-  const label = first.slice(MODALITY_PREFIX.length);
-  const modality = (Object.keys(modalityLabel) as Modality[]).find((key) => modalityLabel[key] === label) ?? null;
-  return { modality, reason: rest.join("\n").trim() };
-}
+/* ---------- Modalidad ---------- */
+export type { Modality } from "@/types";
+export const modalityLabel: Record<import("@/types").Modality, string> = { presencial: "Presencial", online: "En línea" };

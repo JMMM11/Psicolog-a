@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "src/lib/notifications/messages.ts"
+        ],
+        "createdAt": "2026-12-24T04:00:23.061Z",
+        "reason": "Claude: plantilla de correo HTML; los clientes de correo no cargan fuentes web, Arial/Helvetica es la pila segura"
+      }
+    ]
+  }
+}

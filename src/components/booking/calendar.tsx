@@ -1,129 +1,133 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+// Month Calendar de transitions.dev, con fechas en la zona horaria del consultorio.
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "../ui";
-import { addDays, formatDateLong, formatMonth, toDateString, weekday } from "../lib/format";
+import { addDays, formatDateLong, formatDateShort, formatMonth, startOfWeek, toDateString } from "../lib/format";
+import styles from "./calendar.module.css";
 
-const WEEKDAYS = ["L", "M", "X", "J", "V", "S", "D"];
-const WEEKDAY_NAMES = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+const weekdays = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+const monthStart = (date: string) => date.slice(0, 7) + "-01";
 
-function addMonths(date: string, months: number): string {
-  const [y = 0, m = 1] = date.split("-").map(Number);
-  return toDateString(y, m - 1 + months, 1);
+function addMonths(date: string, months: number) {
+  const [year = 0, month = 1] = date.split("-").map(Number);
+  return toDateString(year, month - 1 + months, 1);
 }
 
-/**
- * Calendario mensual accesible (patrón grid de WAI-ARIA):
- * flechas mueven el foco, Inicio/Fin la semana, RePág/AvPág el mes, Enter selecciona.
- */
-export function Calendar({ value, onChange, min, max, isDisabled }: {
+/** La etiqueta anterior queda fuera del árbol accesible mientras se cruzan los textos. */
+function SoftText({ text, end }: { text: string; end?: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [labels, setLabels] = useState({ current: text, previous: "" });
+  if (labels.current !== text) setLabels({ current: text, previous: labels.current });
+
+  useLayoutEffect(() => {
+    const box = ref.current;
+    if (!box || !labels.previous || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const before = box.firstElementChild?.getBoundingClientRect().width;
+    const after = box.lastElementChild?.getBoundingClientRect().width;
+    if (!before || !after) return;
+    const resize = box.animate([{ width: before + "px" }, { width: after + "px" }], {
+      duration: 240, easing: "cubic-bezier(0.22,1,0.36,1)",
+    });
+    return () => resize.cancel();
+  }, [labels]);
+
+  return (
+    <span ref={ref} className={styles.swap} data-end={end} aria-live="polite" aria-atomic="true">
+      {labels.previous && <span key={"old-" + text} aria-hidden data-label={labels.previous} />}
+      <span key={text} data-enter={!!labels.previous}>{text}</span>
+    </span>
+  );
+}
+
+interface CalendarProps {
   value: string | null;
   onChange: (date: string) => void;
   min: string;
   max: string;
+  today: string;
   isDisabled: (date: string) => boolean;
-}) {
-  const [month, setMonth] = useState(() => (value ?? min).slice(0, 7) + "-01");
+}
+
+export function Calendar({ value, onChange, min, max, today, isDisabled }: CalendarProps) {
+  const [{ month, previous }, setPage] = useState({ month: monthStart(value ?? min), previous: "" });
   const [focused, setFocused] = useState(value ?? min);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const shouldFocus = useRef(false);
 
-  const days = useMemo(() => {
-    const lead = (weekday(month) + 6) % 7;
-    const start = addDays(month, -lead);
-    return Array.from({ length: 42 }, (_, i) => addDays(start, i));
-  }, [month]);
-
-  // Recorta la última fila si queda vacía
-  const visible = days.slice(35).every((d) => d.slice(0, 7) !== month.slice(0, 7)) ? days.slice(0, 35) : days;
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!shouldFocus.current) return;
     shouldFocus.current = false;
-    gridRef.current?.querySelector<HTMLButtonElement>(`[data-date="${focused}"]`)?.focus();
+    grid.current?.querySelector<HTMLButtonElement>(`[data-date="${focused}"]`)?.focus();
   }, [focused, month]);
 
-  const canPrev = month > min.slice(0, 7) + "-01";
-  const canNext = addMonths(month, 1) <= max;
-
-  function moveFocus(next: string) {
-    if (next < min || next > max) return;
-    shouldFocus.current = true;
-    setFocused(next);
-    if (next.slice(0, 7) !== month.slice(0, 7)) setMonth(next.slice(0, 7) + "-01");
-  }
-
-  function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, date: string) {
-    const dow = (weekday(date) + 6) % 7;
-    const map: Record<string, () => string> = {
-      ArrowLeft: () => addDays(date, -1),
-      ArrowRight: () => addDays(date, 1),
-      ArrowUp: () => addDays(date, -7),
-      ArrowDown: () => addDays(date, 7),
-      Home: () => addDays(date, -dow),
-      End: () => addDays(date, 6 - dow),
-      PageUp: () => addDays(date, -28),
-      PageDown: () => addDays(date, 28),
-    };
-    const action = map[event.key];
-    if (action) {
-      event.preventDefault();
-      moveFocus(action());
+  function move(next: string, focusDay: boolean) {
+    const target = next < min ? min : next > max ? max : next;
+    const targetMonth = monthStart(target);
+    shouldFocus.current = focusDay && target !== focused;
+    setFocused(target);
+    if (targetMonth !== month) {
+      setPage({ month: targetMonth, previous: matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : month });
     }
   }
 
-  return (
-    <div className="select-none">
-      <div className="flex items-center justify-between">
-        <h3 className="font-display text-xl font-normal" aria-live="polite">{formatMonth(month)}</h3>
-        <div className="flex gap-1">
-          <button type="button" onClick={() => setMonth(addMonths(month, -1))} disabled={!canPrev} aria-label="Mes anterior"
-            className="grid size-9 place-items-center rounded-full text-ink transition-colors hover:bg-sand disabled:opacity-30">
-            <ChevronLeft className="size-5" />
-          </button>
-          <button type="button" onClick={() => setMonth(addMonths(month, 1))} disabled={!canNext} aria-label="Mes siguiente"
-            className="grid size-9 place-items-center rounded-full text-ink transition-colors hover:bg-sand disabled:opacity-30">
-            <ChevronRight className="size-5" />
-          </button>
-        </div>
-      </div>
+  function turnMonth(direction: number, focusDay = false) {
+    const first = addMonths(month, direction);
+    const last = addDays(addMonths(first, 1), -1);
+    if (first > max || last < min) return;
+    const sameDay = first.slice(0, 8) + focused.slice(8);
+    move(sameDay > last ? last : sameDay, focusDay);
+  }
 
-      <div ref={gridRef} role="grid" aria-label={`Días de ${formatMonth(month)}`} className="mt-5">
-        <div role="row" className="grid grid-cols-7 pb-2">
-          {WEEKDAYS.map((d, i) => (
-            <span key={d} role="columnheader" aria-label={WEEKDAY_NAMES[i]} className="text-center text-xs font-medium text-muted">{d}</span>
-          ))}
-        </div>
-        {Array.from({ length: visible.length / 7 }, (_, row) => (
-          <div role="row" key={row} className="grid grid-cols-7 gap-1">
-            {visible.slice(row * 7, row * 7 + 7).map((date) => {
-              const outside = date.slice(0, 7) !== month.slice(0, 7);
-              const disabled = outside || date < min || date > max || isDisabled(date);
+  function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, date: string) {
+    const delta: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    const days = delta[event.key];
+    if (days !== undefined) move(addDays(date, days), true);
+    else if (event.key === "Home") move(startOfWeek(date), true);
+    else if (event.key === "End") move(addDays(startOfWeek(date), 6), true);
+    else if (event.key === "PageUp" || event.key === "PageDown") turnMonth(event.key === "PageUp" ? -1 : 1, true);
+    else return;
+    event.preventDefault();
+  }
+
+  function press(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const button = (event.target as Element).closest("button:enabled:not([aria-disabled=true])");
+    if (!button) return;
+    button.animate([{ transform: "scale(1)" }, { transform: "scale(.95)" }], {
+      duration: 150, easing: "cubic-bezier(0.22,1,0.36,1)",
+    });
+  }
+
+  function renderMonth(page: string, exiting: boolean) {
+    const start = startOfWeek(page);
+    return (
+      <div key={page} className={styles.days} role="rowgroup" aria-hidden={exiting || undefined}
+        data-motion={exiting ? "out" : previous ? "in" : undefined}
+        onAnimationEnd={exiting ? () => setPage((state) => state.previous === page ? { ...state, previous: "" } : state) : undefined}>
+        {Array.from({ length: 6 }, (_, row) => (
+          <div role="row" key={row} className={styles.week}>
+            {Array.from({ length: 7 }, (_, col) => {
+              const date = addDays(start, row * 7 + col);
+              if (monthStart(date) !== page) return <span key={date} role="gridcell" />;
+              const disabled = date < min || date > max || isDisabled(date);
               const selected = date === value;
-              const tabbable = date === (focused.slice(0, 7) === month.slice(0, 7) ? focused : visible.find((d) => d.slice(0, 7) === month.slice(0, 7)));
+              const day = Number(date.slice(8));
+              const state = {
+                className: styles.day,
+                "aria-disabled": disabled || undefined,
+                "aria-pressed": selected,
+                "aria-current": date === today ? "date" as const : undefined,
+              };
               return (
-                <div role="gridcell" key={date} aria-selected={selected || undefined} className="aspect-square p-0.5">
-                  {outside ? <span aria-hidden className="block size-full" /> : (
-                    <button
-                      type="button"
-                      data-date={date}
-                      tabIndex={tabbable ? 0 : -1}
-                      aria-disabled={disabled || undefined}
-                      aria-label={`${formatDateLong(date)}${disabled ? ", no disponible" : ""}`}
-                      onClick={() => { setFocused(date); if (!disabled) onChange(date); }}
-                      onKeyDown={(event) => {
-                        if ((event.key === "Enter" || event.key === " ") && disabled) event.preventDefault();
-                        onKeyDown(event, date);
-                      }}
-                      className={cn(
-                        "relative grid size-full cursor-pointer place-items-center rounded-lg text-[0.95rem] tabular-nums transition-[background-color,color,translate,box-shadow] duration-200",
-                        disabled && "cursor-not-allowed text-muted line-through",
-                        !disabled && !selected && "bg-white font-medium text-ink ring-1 ring-linen motion-safe:hover:-translate-y-px hover:bg-navy-50 hover:ring-navy-200",
-                        selected && "bg-navy font-semibold text-white shadow-soft",
-                      )}
-                    >
-                      {Number(date.slice(8))}
+                <div key={date} role="gridcell" aria-selected={selected}>
+                  {exiting ? <span {...state}>{day}</span> : (
+                    <button type="button" {...state} data-date={date} tabIndex={focused === date ? 0 : -1}
+                      aria-label={`${formatDateLong(date)} de ${date.slice(0, 4)}${disabled ? ", no disponible" : ""}`}
+                      onFocus={() => setFocused(date)}
+                      onClick={() => { if (!disabled && !selected) onChange(date); }}
+                      onKeyDown={(event) => onKeyDown(event, date)}>
+                      {day}
                     </button>
                   )}
                 </div>
@@ -131,6 +135,36 @@ export function Calendar({ value, onChange, min, max, isDisabled }: {
             })}
           </div>
         ))}
+      </div>
+    );
+  }
+
+  const title = formatMonth(month).replace(" de ", " ");
+  return (
+    <div className={styles.calendar} onPointerDown={press}>
+      <div className={styles.head}>
+        <h3><SoftText text={title} /></h3>
+        <div className={styles.nav}>
+          <button type="button" aria-label="Mes anterior" disabled={month <= monthStart(min)} onClick={() => turnMonth(-1)}>
+            <ChevronLeft aria-hidden className="size-5" />
+          </button>
+          <button type="button" aria-label="Mes siguiente" disabled={addMonths(month, 1) > max} onClick={() => turnMonth(1)}>
+            <ChevronRight aria-hidden className="size-5" />
+          </button>
+        </div>
+      </div>
+      <div ref={grid} role="grid" aria-label={`Días de ${title}`}>
+        <div role="row" className={styles.week}>
+          {weekdays.map((name) => <span role="columnheader" key={name} aria-label={name}>{name.slice(0, 2)}</span>)}
+        </div>
+        <div role="presentation" className={styles.pages} data-back={month < previous}>
+          {previous && renderMonth(previous, true)}
+          {renderMonth(month, false)}
+        </div>
+      </div>
+      <div className={styles.foot}>
+        <span>Fecha elegida</span>
+        <strong><SoftText text={value ? formatDateShort(value) : "Sin elegir"} end /></strong>
       </div>
     </div>
   );

@@ -6,13 +6,14 @@ import { PageHeader } from "@/components/landing/page-header";
 import { Waves } from "@/components/landing/illustrations";
 import { SiteShell } from "@/components/landing/site-shell";
 import { ButtonLink } from "@/components/ui";
-import { mapEmbedUrl, site, whatsappLink } from "@/components/site-config";
+import { OfficeMap } from "@/components/contact/office-map";
+import { site, whatsappLink } from "@/components/site-config";
 
 export const metadata: Metadata = {
-  title: "Contacto y ubicación del consultorio en Ciudad de Panamá",
+  title: "Contacto y ubicación en Ciudad de Panamá",
   description: "Escríbeme por WhatsApp, correo o el formulario. Consultorio en Calle 50, Ciudad de Panamá, de lunes a viernes. Respuesta en menos de 24 horas hábiles.",
   alternates: { canonical: "/contacto" },
-  openGraph: { url: "/contacto", title: "Contacto | Andrea Valdés, psicóloga" },
+  openGraph: { url: "/contacto", images: ["/opengraph-image"], title: "Contacto | Andrea Valdés, psicóloga" },
 };
 
 export default function ContactoPage() {
@@ -46,15 +47,7 @@ export default function ContactoPage() {
 
       <section id="mapa" aria-labelledby="mapa-title" className="container-page scroll-mt-24 pb-20 sm:pb-28">
         <h2 id="mapa-title" className="mb-6 text-3xl tracking-tight text-navy-900">Mapa del consultorio</h2>
-        <div className="overflow-hidden rounded-xl border border-linen bg-sand shadow-lift">
-          <iframe
-            title={`Mapa: ${site.address.street}, ${site.address.city}`}
-            src={mapEmbedUrl}
-            className="h-[22rem] w-full grayscale-[0.35] sm:h-[28rem]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
+        <OfficeMap />
       </section>
     </SiteShell>
   );

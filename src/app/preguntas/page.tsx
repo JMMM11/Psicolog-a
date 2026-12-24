@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Preguntas frecuentes sobre la terapia",
   description: "Cuánto dura una sesión, cómo funciona la terapia en línea, confidencialidad, cancelaciones y formas de pago. Respuestas claras antes de reservar.",
   alternates: { canonical: "/preguntas" },
-  openGraph: { url: "/preguntas", title: "Preguntas frecuentes | Andrea Valdés, psicóloga" },
+  openGraph: { url: "/preguntas", images: ["/opengraph-image"], title: "Preguntas frecuentes | Andrea Valdés, psicóloga" },
 };
 
 export default function PreguntasPage() {

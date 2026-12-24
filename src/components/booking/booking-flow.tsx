@@ -5,34 +5,35 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CalendarCheck, CalendarPlus, Check, Clock, MapPin, MessageCircle, Pencil, Video } from "lucide-react";
 import type { Appointment, Availability, Service } from "@/types";
-import { Alert, Button, ButtonLink, Card, EmptyState, Skeleton, cn } from "../ui";
+import { Alert, Button, ButtonLink, Card, EmptyState, cn } from "../ui";
+import { RadialRevealButton } from "../ui/radial-reveal-button";
 import { ApiError, api, errorMessage } from "../lib/api";
 import {
-  addDays, addMinutes, bookingCode, encodeNotes, formatCurrency, formatDateLong, formatTime,
+  addDays, addMinutes, bookingCode, formatCurrency, formatDateLong, formatTime,
   getClinicDate, modalityLabel, weekday, type Modality,
 } from "../lib/format";
+import { BOOKING_MIN_DAYS_AHEAD, BOOKING_WINDOW_DAYS } from "@/lib/utils";
 import { site, whatsappLink } from "../site-config";
 import { Calendar } from "./calendar";
 import { PatientForm, type PatientFormValues } from "./patient-form";
 import { Stepper } from "./stepper";
 import { TimeSlots } from "./time-slots";
 import { downloadIcs } from "./ics";
-
-const STEPS = ["Servicio", "Fecha y hora", "Tus datos", "Confirmar"] as const;
-const BOOKING_WINDOW_DAYS = 60;
+import { bookingSteps, ServiceSkeleton, CalendarSkeleton } from "./booking-skeleton";
 const isDate = (v: string | null): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const isTime = (v: string | null): v is string => !!v && /^\d{2}:\d{2}$/.test(v);
 
 export function BookingFlow() {
   const params = useSearchParams();
   const today = useMemo(() => getClinicDate(), []);
-  // TODO(CODEX): validar en el servidor la antelación mínima (hoy no se rechazan horas pasadas del día actual).
-  const minDate = addDays(today, 1);
+  // El servidor aplica la misma ventana (src/lib/agenda.ts): aquí solo se evita ofrecer días que rechazaría.
+  const minDate = addDays(today, BOOKING_MIN_DAYS_AHEAD);
   const maxDate = addDays(today, BOOKING_WINDOW_DAYS);
 
   const [step, setStep] = useState(0);
   const [services, setServices] = useState<Service[] | null>(null);
   const [availability, setAvailability] = useState<Availability | null>(null);
+  const [calendarError, setCalendarError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [serviceId, setServiceId] = useState<string | null>(params.get("servicio"));
@@ -41,6 +42,7 @@ export function BookingFlow() {
   const [time, setTime] = useState<string | null>(isTime(params.get("hora")) ? params.get("hora") : null);
   const [patient, setPatient] = useState<PatientFormValues | null>(null);
 
+  const slotsRequest = useRef(0);
   const [slots, setSlots] = useState<string[]>([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [slotsError, setSlotsError] = useState<string | null>(null);
@@ -53,20 +55,28 @@ export function BookingFlow() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const lastFocused = useRef<string>("0");
 
+  const loadCalendar = useCallback(async () => {
+    setCalendarError(null);
+    try {
+      setAvailability(await api.availability.calendar());
+    } catch (error) {
+      setCalendarError(errorMessage(error));
+    }
+  }, []);
+
   const load = useCallback(async () => {
     setLoadError(null);
     try {
-      const [allServices, rules] = await Promise.all([api.services.list(), api.availability.calendar()]);
+      const allServices = await api.services.list();
       const active = allServices.filter((s) => s.active);
       setServices(active);
-      setAvailability(rules);
       setServiceId((current) => (current && active.some((s) => s.id === current) ? current : null));
     } catch (error) {
       setLoadError(errorMessage(error));
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void load(); void loadCalendar(); }, [load, loadCalendar]);
 
   const service = services?.find((s) => s.id === serviceId) ?? null;
 
@@ -76,20 +86,23 @@ export function BookingFlow() {
   [availability, workingDays]);
 
   const loadSlots = useCallback(async (forDate: string, forService: string, keepTime: string | null) => {
+    const request = ++slotsRequest.current;
     setSlotsLoading(true);
     setSlotsError(null);
     try {
       const result = await api.availability.slots(forDate, forService);
+      if (request !== slotsRequest.current) return;
       setSlots(result);
       if (keepTime && !result.includes(keepTime)) {
         setTime(null);
         setSlotNotice(`Las ${formatTime(keepTime)} ya no están libres ese día. Elige otro horario.`);
       }
     } catch (error) {
+      if (request !== slotsRequest.current) return;
       setSlots([]);
       setSlotsError(errorMessage(error));
     } finally {
-      setSlotsLoading(false);
+      if (request === slotsRequest.current) setSlotsLoading(false);
     }
   }, []);
 
@@ -98,6 +111,7 @@ export function BookingFlow() {
     if (!date || !serviceId || !availability) return;
     if (date < minDate || date > maxDate || isDayDisabled(date)) { setDate(null); setTime(null); return; }
     void loadSlots(date, serviceId, time);
+    return () => { slotsRequest.current++; };
     // `time` se lee solo como valor inicial a conservar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date, serviceId, availability, loadSlots]);
@@ -122,7 +136,9 @@ export function BookingFlow() {
         date,
         time,
         patient: { name: patient.name, email: patient.email, phone: patient.phone },
-        notes: encodeNotes(modality, patient.reason),
+        modality,
+        reminderConsent: patient.reminders === true,
+        ...(patient.reason ? { notes: patient.reason } : {}),
       });
       setBooked(appointment);
     } catch (error) {
@@ -146,8 +162,8 @@ export function BookingFlow() {
   const summary = <Summary service={service} modality={modality} date={date} time={time} />;
 
   return (
-    <section aria-labelledby="paso-titulo" className="scroll-mt-28">
-      <Stepper steps={STEPS} current={step} />
+    <section aria-labelledby="paso-titulo" className="scroll-mt-6">
+      <Stepper steps={bookingSteps} current={step} />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
         <div key={step} className="min-w-0 animate-rise">
@@ -164,34 +180,40 @@ export function BookingFlow() {
             <StepShell title="Elige día y hora" intro={`Horario de Panamá. Puedes reservar desde mañana y hasta ${BOOKING_WINDOW_DAYS} días adelante.`} headingRef={headingRef}>
               {slotNotice && <Alert tone="warning" className="mb-6">{slotNotice}</Alert>}
               <div className="grid gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10">
-                <Card className="rounded-xl p-4 shadow-lift sm:p-6">
-                  {availability ? (
-                    <Calendar value={date} onChange={(d) => { setDate(d); setTime(null); setSlotNotice(null); }} min={minDate} max={maxDate} isDisabled={isDayDisabled} />
-                  ) : <Skeleton className="h-80 rounded-xl" />}
-                  <p className="mt-4 flex items-center gap-2 text-xs text-muted">
-                    <span className="inline-block size-3 rounded bg-white ring-1 ring-linen" aria-hidden /> Con horarios
-                    <span className="ml-3 text-muted line-through" aria-hidden>14</span> Sin atención
-                  </p>
+                <Card className="self-start rounded-2xl p-4 shadow-lift sm:p-6 lg:p-4 xl:p-6">
+                  {calendarError ? (
+                    <Alert tone="error" title="No pudimos cargar el calendario"
+                      action={<Button size="sm" variant="secondary" onClick={() => void loadCalendar()}>Reintentar</Button>}>
+                      {calendarError}
+                    </Alert>
+                  ) : availability ? (
+                    <Calendar value={date} today={today} min={minDate} max={maxDate} isDisabled={isDayDisabled}
+                      onChange={(d) => { setSlotsLoading(true); setDate(d); setTime(null); setSlotNotice(null); }} />
+                  ) : <CalendarSkeleton />}
+                  {availability && <p className="mt-4 flex items-center gap-2 text-xs text-muted">
+                    <span className="inline-grid size-5 place-items-center rounded-full ring-1 ring-muted" aria-hidden>{Number(today.slice(-2))}</span> Hoy
+                    <span className="ml-2 line-through" aria-hidden>14</span> No disponible
+                  </p>}
                 </Card>
                 <div>
                   <h3 className="font-display text-xl font-normal first-letter:uppercase">{date ? formatDateLong(date) : "Horarios"}</h3>
                   <p className="mb-5 mt-1 text-sm text-muted">{service ? `Sesión de ${service.durationMinutes} minutos` : ""}</p>
-                  {date && serviceId ? (
+                  {calendarError ? null : date && serviceId ? (
                     <TimeSlots
                       slots={slots}
                       value={time}
                       onChange={(t) => { setTime(t); setSlotNotice(null); }}
-                      loading={slotsLoading}
+                      loading={!availability || slotsLoading}
                       error={slotsError}
                       onRetry={() => void loadSlots(date, serviceId, time)}
                       emptyAction={<ButtonLink href={whatsappLink("Hola, no encuentro horario disponible para una cita.")} variant="secondary" size="sm" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</ButtonLink>}
                     />
                   ) : (
-                    <EmptyState art="calendar" title="Primero elige un día" description="Los días en blanco tienen horarios libres." className="py-6" />
+                    <EmptyState art="calendar" title="Primero elige un día" description={availability ? "Selecciona una fecha sin tachar para ver las horas libres." : "En cuanto cargue el calendario podrás consultar las horas libres."} className="py-6" />
                   )}
                 </div>
               </div>
-              <StepNav onBack={() => setStep(0)} onNext={() => setStep(2)} nextDisabled={!date || !time || slotsLoading} nextLabel="Continuar con tus datos" />
+              <StepNav onBack={() => setStep(0)} onNext={() => setStep(2)} nextDisabled={!availability || !date || !time || slotsLoading || !!slotsError || !slots.includes(time)} nextLabel="Continuar con tus datos" />
             </StepShell>
           ) : step === 2 ? (
             <StepShell title="Tus datos de contacto" intro="Los uso solo para confirmar la cita y avisarte si hay cambios." headingRef={headingRef}>
@@ -243,7 +265,7 @@ function StepNav({ onBack, onNext, nextLabel, nextDisabled, loading }: {
   return (
     <div className="mt-10 flex flex-col-reverse gap-3 border-t border-linen pt-6 sm:flex-row sm:justify-between">
       {onBack ? <Button variant="ghost" onClick={onBack} disabled={loading}>Atrás</Button> : <span />}
-      <Button size="lg" onClick={onNext} disabled={nextDisabled} loading={loading}>{nextLabel}</Button>
+      <RadialRevealButton size="lg" onClick={onNext} disabled={nextDisabled} loading={loading} label={nextLabel} />
     </div>
   );
 }
@@ -253,7 +275,7 @@ function ServiceStep({ services, serviceId, onService, modality, onModality }: {
   modality: Modality; onModality: (m: Modality) => void;
 }) {
   if (!services) {
-    return <div className="space-y-3" role="status" aria-label="Cargando servicios">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-24 rounded-2xl" />)}</div>;
+    return <ServiceSkeleton />;
   }
   if (!services.length) {
     return <EmptyState title="No hay servicios disponibles ahora" description="Escríbeme por WhatsApp y te ayudo a encontrar una cita." action={<ButtonLink href={whatsappLink()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</ButtonLink>} />;
@@ -313,7 +335,7 @@ function ChoiceCard({ name, checked, onChange, children }: { name: string; check
         "mt-1 grid size-5 shrink-0 place-items-center rounded-full border-2 transition-colors",
         checked ? "border-navy bg-navy" : "border-muted/70 bg-white",
       )}>
-        <Check className={cn("size-3 text-white transition-transform duration-200", checked ? "scale-100" : "scale-0")} strokeWidth={3} />
+        <Check className={cn("size-4 text-white transition-transform duration-200", checked ? "scale-100" : "scale-0")} strokeWidth={2} />
       </span>
       {children}
     </label>
@@ -355,7 +377,7 @@ function Review({ service, modality, date, time, patient, onEdit }: {
   const blocks = [
     { step: 0, title: "Sesión", lines: [`${service.name}, ${service.durationMinutes} min`, modalityLabel[modality]] },
     { step: 1, title: "Fecha y hora", lines: [formatDateLong(date), `${formatTime(time)} a ${formatTime(addMinutes(time, service.durationMinutes))}`] },
-    { step: 2, title: "Tus datos", lines: [patient.name, patient.phone, patient.email, ...(patient.reason ? [`“${patient.reason}”`] : [])] },
+    { step: 2, title: "Tus datos", lines: [patient.name, patient.phone, patient.email, patient.reminders ? "Recordatorios por WhatsApp: sí" : "Recordatorios por WhatsApp: no", ...(patient.reason ? [`“${patient.reason}”`] : [])] },
   ];
   return (
     <div className="divide-y divide-linen overflow-hidden rounded-xl border border-linen bg-white shadow-soft">
@@ -368,7 +390,7 @@ function Review({ service, modality, date, time, patient, onEdit }: {
             ))}
           </div>
           <Button variant="ghost" size="sm" onClick={() => onEdit(block.step)} aria-label={`Cambiar ${block.title.toLowerCase()}`}>
-            <Pencil className="size-3.5" aria-hidden />Cambiar
+            <Pencil className="size-4" aria-hidden />Cambiar
           </Button>
         </div>
       ))}
@@ -388,18 +410,19 @@ function Success({ appointment, service, modality, headingRef }: {
   const location = modality === "online" ? "Videollamada (enlace por WhatsApp o correo)" : `${site.address.street}, ${site.address.city}`;
 
   return (
-    <section aria-labelledby="exito-titulo" className="mx-auto max-w-2xl scroll-mt-28 text-center">
+    <section aria-labelledby="exito-titulo" className="mx-auto max-w-2xl scroll-mt-6 text-center">
       <div className="mx-auto grid size-20 place-items-center rounded-full bg-navy-50 animate-pop">
-        <svg viewBox="0 0 48 48" className="size-11 text-navy" aria-hidden>
-          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2.5" />
-          <path d="m15 24.5 6 6 12-13" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} className="animate-draw" />
+        <svg viewBox="0 0 48 48" className="size-12 text-navy" aria-hidden>
+          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2" />
+          <path d="m15 24.5 6 6 12-13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} className="animate-draw" />
         </svg>
       </div>
       <h2 id="exito-titulo" ref={headingRef} tabIndex={-1} className="mt-8 text-[clamp(2rem,1.5rem+2vw,3rem)] font-light leading-tight tracking-[-0.02em] outline-none">
         Tu solicitud de cita está registrada
       </h2>
       <p className="mx-auto mt-4 max-w-lg text-lg leading-relaxed text-muted">
-        Te escribiré por WhatsApp o correo en menos de 24 horas para confirmarla. Si no ves mi mensaje, revisa la carpeta de spam.
+        Te envié el resumen a <span className="font-medium text-ink [overflow-wrap:anywhere]">{appointment.patient.email}</span> y te escribiré en menos de 24 horas para confirmarla.
+        {appointment.reminderConsent ? " Por WhatsApp te recordaré la cita un día antes y dos horas antes." : " Si no ves el correo, revisa la carpeta de spam."}
       </p>
 
       <Card className="mt-10 overflow-hidden text-left animate-rise [animation-delay:150ms]">

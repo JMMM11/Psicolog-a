@@ -1,0 +1,19 @@
+@media print {
+  /* Solo la hoja de trabajo. No se añaden formularios ni se guardan datos. */
+  :global(body):has(.guide) :is(header, footer, a[href="#contenido"]) {
+    display: none;
+  }
+  .guide {
+    color: var(--color-ink);
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .guide li { break-inside: avoid; animation: none !important; }
+  .guide p { color: inherit; }
+  .lines, .lines::before {
+    display: block;
+    border-bottom: 1px solid var(--color-stone);
+  }
+  .lines { height: 3rem; }
+  .lines::before { content: ""; height: 1.5rem; }
+}

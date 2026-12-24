@@ -1,25 +1,28 @@
 import type { NextRequest } from "next/server";
+import { getAvailability, listAvailableSlots, replaceAvailability } from "../../../lib/agenda";
 import { adminDenied } from "../../../lib/admin-access";
-import { getAvailability, listAvailableSlots, updateAvailability } from "../../../lib/mock-db";
 import { availabilityQuerySchema, availabilitySchema } from "../../../lib/validators";
-import { handleDatabaseError, json, validationError, withBody } from "../_http";
+import { handleErrors, json, validationError, withBody } from "../_http";
 
-export function GET(request: NextRequest): Response {
+export async function GET(request: NextRequest): Promise<Response> {
   const { searchParams } = new URL(request.url);
   if (searchParams.get("calendar") === "1") {
-    const { rules, blockedDates } = getAvailability();
-    return json({ rules, blockedDates: blockedDates.map(({ date }) => ({ date })) });
+    return handleErrors(async () => {
+      const { rules, blockedDates } = await getAvailability();
+      // El público ve qué días están cerrados, pero no el motivo.
+      return json({ rules, blockedDates: blockedDates.map(({ date }) => ({ date })) });
+    });
   }
   if (!searchParams.has("date") && !searchParams.has("serviceId")) {
-    return adminDenied(request) ?? json(getAvailability());
+    return adminDenied(request) ?? handleErrors(async () => json(await getAvailability()));
   }
 
   const result = availabilityQuerySchema.safeParse(Object.fromEntries(searchParams));
   if (!result.success) return validationError(result.error);
   const { date, serviceId } = result.data;
-  return handleDatabaseError(() => json({ date, serviceId, slots: listAvailableSlots(date, serviceId) }));
+  return handleErrors(async () => json({ date, serviceId, slots: await listAvailableSlots(date, serviceId) }));
 }
 
 export async function PUT(request: NextRequest): Promise<Response> {
-  return adminDenied(request) ?? withBody(request, availabilitySchema, (data) => json(updateAvailability(data)));
+  return adminDenied(request) ?? withBody(request, availabilitySchema, async (data) => json(await replaceAvailability(data)));
 }

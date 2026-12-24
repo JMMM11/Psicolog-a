@@ -1,10 +1,11 @@
 import type { z } from "zod";
-import { DatabaseError } from "../../lib/mock-db";
+import { AppError } from "../../lib/errors";
+import { clientIp, rateLimit } from "../../lib/rate-limit";
 
 const MAX_JSON_BYTES = 32 * 1024;
 
-export function json(data: unknown, status = 200): Response {
-  return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+export function json(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
+  return Response.json(data, { status, headers: { "Cache-Control": "no-store", ...headers } });
 }
 
 export function validationError(error: z.ZodError): Response {
@@ -12,19 +13,32 @@ export function validationError(error: z.ZodError): Response {
   return json({ error: "Datos inválidos.", issues }, 400);
 }
 
-export function handleDatabaseError(action: () => Response): Response {
+/** Convierte los errores de negocio en respuestas; cualquier otro se registra sin datos personales. */
+export async function handleErrors(action: () => Response | Promise<Response>): Promise<Response> {
   try {
-    return action();
+    return await action();
   } catch (error) {
-    if (error instanceof DatabaseError) return json({ error: error.message }, error.status);
-    throw error;
+    if (error instanceof AppError) return json({ error: error.message }, error.status);
+    console.error("[api]", error instanceof Error ? error.message : "error desconocido");
+    return json({ error: "Algo salió mal en el servidor. Inténtalo de nuevo en unos minutos." }, 500);
   }
+}
+
+/** 429 si la IP superó `limit` peticiones en la ventana; `null` si puede seguir. */
+export function tooManyRequests(request: Request, scope: string, limit: number, windowMs: number): Response | null {
+  const wait = rateLimit(`${scope}:${clientIp(request)}`, limit, windowMs);
+  if (wait === null) return null;
+  return json(
+    { error: "Recibimos demasiados intentos seguidos. Espera unos minutos o escríbeme por WhatsApp." },
+    429,
+    { "Retry-After": String(wait) },
+  );
 }
 
 export async function withBody<Output>(
   request: Request,
   schema: z.ZodType<Output>,
-  handle: (data: Output) => Response,
+  handle: (data: Output) => Response | Promise<Response>,
 ): Promise<Response> {
   if (request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
     return json({ error: "Usa el tipo de contenido application/json." }, 415);
@@ -58,5 +72,5 @@ export async function withBody<Output>(
   }
   const result = schema.safeParse(body);
   if (!result.success) return validationError(result.error);
-  return handleDatabaseError(() => handle(result.data));
+  return handleErrors(() => handle(result.data));
 }

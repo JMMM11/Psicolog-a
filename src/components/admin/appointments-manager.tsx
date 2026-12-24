@@ -9,8 +9,9 @@ import { filterAppointments, sortAppointments } from "@/lib/utils";
 import { Badge, Button, Card, Dialog, EmptyState, Input, Select, SkeletonRows, cn } from "../ui";
 import {
   addDays, addMinutes, bookingCode, formatDateLong, formatDateShort, formatTime, getClinicDate,
-  initials, modalityLabel, parseNotes, relativeDay, startOfWeek, statusMeta,
+  initials, modalityLabel, relativeDay, startOfWeek, statusMeta,
 } from "../lib/format";
+import { navigateChoices } from "../ui/choice-navigation";
 import { useAdminData } from "./admin-data";
 import { AdminPageHeader } from "./admin-shell";
 import { LoadError, StatusSelect } from "./shared";
@@ -39,7 +40,7 @@ function rangeBounds(range: Range, today: string, custom: { from: string; to: st
 }
 
 export function AppointmentsManager() {
-  const { appointments, services, serviceById } = useAdminData();
+  const { appointments, services, serviceById, error } = useAdminData();
   const params = useSearchParams();
   const router = useRouter();
   const today = getClinicDate();
@@ -64,7 +65,7 @@ export function AppointmentsManager() {
     const matches = inRange.filter((a) =>
       (!status || a.status === status) &&
       (!q || [a.patient.name, a.patient.email, a.patient.phone].some((f) => f.toLowerCase().includes(q))));
-    return sortAppointments(matches, range === "past" && order === "asc" ? "desc" : order);
+    return sortAppointments(matches, order);
   }, [inRange, status, query, order, range]);
 
   const counts = useMemo(() => {
@@ -74,8 +75,10 @@ export function AppointmentsManager() {
   }, [inRange]);
 
   const hasFilters = range !== "upcoming" || !!status || !!serviceId || !!query;
-  const clear = () => { setRange("upcoming"); setStatus(""); setServiceId(""); setQuery(""); router.replace("/admin/citas"); };
+  const clear = () => { setRange("upcoming"); setStatus(""); setServiceId(""); setQuery(""); setOrder("asc"); router.replace("/admin/citas"); };
   const selected = appointments?.find((a) => a.id === selectedId) ?? null;
+
+  if (error && !appointments) return <><AdminPageHeader title="Citas" /><LoadError /></>;
 
   return (
     <>
@@ -84,18 +87,21 @@ export function AppointmentsManager() {
 
       <Card className="p-4 sm:p-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          <div role="radiogroup" aria-label="Rango de fechas" className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none]">
+          <div role="radiogroup" onKeyDown={navigateChoices} aria-label="Rango de fechas" className="-mx-1 flex flex-wrap gap-1 px-1">
             {ranges.map((r) => (
-              <button key={r.value} type="button" role="radio" aria-checked={range === r.value} onClick={() => setRange(r.value)}
-                className={cn("shrink-0 rounded-full px-3.5 py-1.5 text-sm transition-colors", range === r.value ? "bg-ink text-white" : "text-muted hover:bg-sand hover:text-ink")}>
+              <button key={r.value} type="button" role="radio" aria-checked={range === r.value} tabIndex={range === r.value ? 0 : -1} onClick={() => { setRange(r.value); setOrder(r.value === "past" ? "desc" : "asc"); }}
+                className={cn("min-h-11 shrink-0 rounded-lg px-3 py-2 text-sm transition-colors", range === r.value ? "bg-ink text-white" : "text-muted hover:bg-sand hover:text-ink")}>
                 {r.label}
               </button>
             ))}
           </div>
-          <div className="relative xl:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar paciente, correo o teléfono" aria-label="Buscar paciente" className="h-10 pl-10 pr-9" />
-            {query && <button type="button" onClick={() => setQuery("")} aria-label="Borrar búsqueda" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-muted hover:bg-sand"><X className="size-3.5" /></button>}
+          <div className="xl:w-72">
+            <label htmlFor="appointment-search" className="mb-2 block text-sm font-medium">Buscar paciente</label>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+              <Input id="appointment-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Nombre, correo o teléfono" className="pl-10 pr-11" />
+              {query && <button type="button" onClick={() => setQuery("")} aria-label="Borrar búsqueda" className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-muted hover:bg-sand"><X className="size-4" /></button>}
+            </div>
           </div>
         </div>
 
@@ -103,33 +109,36 @@ export function AppointmentsManager() {
           <div className="mt-4 flex flex-wrap items-end gap-3 animate-fade">
             <label className="text-sm">
               <span className="mb-1 block text-muted">Desde</span>
-              <Input type="date" value={custom.from} max={custom.to || undefined} onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))} className="h-10 w-44" />
+              <Input type="date" value={custom.from} max={custom.to || undefined} onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))} className="h-11 w-44" />
             </label>
             <label className="text-sm">
               <span className="mb-1 block text-muted">Hasta</span>
-              <Input type="date" value={custom.to} min={custom.from || undefined} onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))} className="h-10 w-44" />
+              <Input type="date" value={custom.to} min={custom.from || undefined} onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))} className="h-11 w-44" />
             </label>
           </div>
         )}
 
-        <div className="mt-4 flex flex-col gap-3 border-t border-linen pt-4 md:flex-row md:items-center md:justify-between">
-          <div role="radiogroup" aria-label="Estado" className="flex flex-wrap gap-1.5">
+        <div className="mt-4 flex flex-col gap-3 border-t border-linen pt-4 xl:flex-row xl:items-end xl:justify-between">
+          <div role="radiogroup" onKeyDown={navigateChoices} aria-label="Estado" className="flex flex-wrap gap-1.5">
             {(["", ...appointmentStatuses] as const).map((s) => (
-              <button key={s || "all"} type="button" role="radio" aria-checked={status === s} onClick={() => setStatus(s)}
-                className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset transition-colors",
+              <button key={s || "all"} type="button" role="radio" aria-checked={status === s} tabIndex={status === s ? 0 : -1} onClick={() => setStatus(s)}
+                className={cn("inline-flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ring-1 ring-inset transition-colors",
                   status === s ? "bg-navy text-white ring-navy" : "bg-white text-muted ring-linen hover:text-ink")}>
                 {s ? statusMeta[s].label : "Todos"}
-                <span className={cn("tabular-nums", status === s ? "text-navy-100" : "text-stone")}>{counts[s] ?? 0}</span>
+                <span className={cn("tabular-nums", status === s ? "text-navy-50" : "text-muted")}>{counts[s] ?? 0}</span>
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Select value={serviceId} onChange={(e) => setServiceId(e.target.value)} aria-label="Filtrar por servicio" className="h-9 w-52 rounded-full text-sm">
-              <option value="">Todos los servicios</option>
-              {services?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </Select>
-            <Button variant="secondary" size="sm" onClick={() => setOrder((o) => (o === "asc" ? "desc" : "asc"))} aria-label={`Orden: ${order === "asc" ? "más cercanas primero" : "más lejanas primero"}`}>
-              <ArrowDownUp className="size-4" aria-hidden />{order === "asc" ? "Cercanas primero" : "Lejanas primero"}
+          <div className="flex flex-wrap items-end gap-2">
+            <div className="min-w-0 max-w-full">
+              <label htmlFor="appointment-service" className="mb-2 block text-sm font-medium">Servicio</label>
+              <Select id="appointment-service" value={serviceId} onChange={(e) => setServiceId(e.target.value)} className="h-11 w-52 max-w-full text-sm">
+                <option value="">Todos los servicios</option>
+                {services?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+              </Select>
+            </div>
+            <Button variant="secondary" size="sm" onClick={() => setOrder((o) => (o === "asc" ? "desc" : "asc"))} aria-label={`Orden: ${order === "asc" ? "más antiguas primero" : "más recientes primero"}`}>
+              <ArrowDownUp className="size-4" aria-hidden />{order === "asc" ? "Antiguas primero" : "Recientes primero"}
             </Button>
           </div>
         </div>
@@ -148,7 +157,7 @@ export function AppointmentsManager() {
         ) : (
           <>
             {/* Tabla (escritorio) */}
-            <Card className="hidden overflow-hidden md:block">
+            <Card className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-linen bg-sand/50 text-xs text-muted">
                   <tr>
@@ -161,7 +170,7 @@ export function AppointmentsManager() {
                 </thead>
                 <tbody className="divide-y divide-linen">
                   {filtered.map((a) => {
-                    const { modality } = parseNotes(a.notes);
+                    const { modality } = a;
                     const rel = relativeDay(a.date, today);
                     return (
                       <tr key={a.id} className={cn("group transition-colors hover:bg-paper", a.status === "cancelled" && "text-muted")}>
@@ -180,7 +189,7 @@ export function AppointmentsManager() {
                         </td>
                         <td className="px-5 py-3.5">
                           <p>{serviceById(a.serviceId)?.name ?? "Servicio eliminado"}</p>
-                          {modality && <p className="flex items-center gap-1 text-xs text-muted">{modality === "online" && <Video className="size-3" aria-hidden />}{modalityLabel[modality]}</p>}
+                          {modality && <p className="flex items-center gap-1 text-xs text-muted">{modality === "online" && <Video className="size-4" aria-hidden />}{modalityLabel[modality]}</p>}
                         </td>
                         <td className="px-5 py-3.5"><StatusSelect appointment={a} /></td>
                         <td className="px-5 py-3.5 text-right">
@@ -223,7 +232,6 @@ export function AppointmentsManager() {
 function AppointmentDialog({ appointment: a, onClose }: { appointment: Appointment | null; onClose: () => void }) {
   const { serviceById, updateStatus } = useAdminData();
   const service = a ? serviceById(a.serviceId) : undefined;
-  const notes = a ? parseNotes(a.notes) : null;
   const phoneDigits = a?.patient.phone.replace(/\D/g, "") ?? "";
 
   return (
@@ -245,7 +253,7 @@ function AppointmentDialog({ appointment: a, onClose }: { appointment: Appointme
         <div className="space-y-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={statusMeta[a.status].tone} dot>{statusMeta[a.status].label}</Badge>
-            {notes?.modality && <Badge tone="aqua">{modalityLabel[notes.modality]}</Badge>}
+            <Badge tone="aqua">{modalityLabel[a.modality]}</Badge>
           </div>
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
             <div><dt className="text-muted">Fecha</dt><dd className="mt-0.5 font-medium first-letter:uppercase">{formatDateLong(a.date)}</dd></div>
@@ -255,12 +263,12 @@ function AppointmentDialog({ appointment: a, onClose }: { appointment: Appointme
           </dl>
           <div>
             <p className="text-sm text-muted">Motivo de consulta</p>
-            <p className="mt-1 whitespace-pre-line rounded-xl bg-sand/60 p-4 text-sm leading-relaxed">{notes?.reason || "No indicó motivo."}</p>
+            <p className="mt-1 whitespace-pre-line rounded-xl bg-sand/60 p-4 text-sm leading-relaxed">{a.notes || "No indicó motivo."}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-linen bg-white px-4 py-2 text-sm hover:border-navy-200"><MessageCircle className="size-4 text-navy" aria-hidden />WhatsApp</a>
-            <a href={`tel:${a.patient.phone}`} className="inline-flex items-center gap-2 rounded-full border border-linen bg-white px-4 py-2 text-sm hover:border-navy-200"><Phone className="size-4 text-navy" aria-hidden />{a.patient.phone}</a>
-            <a href={`mailto:${a.patient.email}`} className="inline-flex items-center gap-2 rounded-full border border-linen bg-white px-4 py-2 text-sm hover:border-navy-200"><Mail className="size-4 text-navy" aria-hidden />{a.patient.email}</a>
+            <a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-linen bg-white px-4 py-2 text-sm [overflow-wrap:anywhere] hover:border-navy-200"><MessageCircle className="size-4 text-navy" aria-hidden />WhatsApp</a>
+            <a href={`tel:${a.patient.phone}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-linen bg-white px-4 py-2 text-sm [overflow-wrap:anywhere] hover:border-navy-200"><Phone className="size-4 text-navy" aria-hidden />{a.patient.phone}</a>
+            <a href={`mailto:${a.patient.email}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-linen bg-white px-4 py-2 text-sm [overflow-wrap:anywhere] hover:border-navy-200"><Mail className="size-4 text-navy" aria-hidden />{a.patient.email}</a>
           </div>
         </div>
       )}

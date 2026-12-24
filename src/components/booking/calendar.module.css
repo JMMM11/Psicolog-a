@@ -1,0 +1,133 @@
+.calendar {
+  --stage-bg: var(--color-sand);
+  --stage-fg: var(--color-heading);
+  --stage-muted: var(--color-muted);
+  --stage-border: var(--color-stone);
+  --stage-surface: var(--color-surface);
+  --stage-accent: var(--color-action);
+  --stage-on-accent: var(--color-paper);
+  --smooth: cubic-bezier(.22, 1, .36, 1);
+  --shift: 8px;
+  --press: 150ms var(--smooth);
+  background: var(--stage-surface);
+  color: var(--stage-fg);
+  user-select: none;
+  container-type: inline-size;
+}
+
+.head, .nav, .foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.head { margin-bottom: 1rem; }
+.head h3 { font-size: clamp(1rem, 6.2cqi, 1.375rem); font-weight: 450; }
+.nav { gap: 0; }
+.calendar button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--press), box-shadow var(--press);
+}
+.calendar button:focus-visible {
+  outline: 2px solid var(--stage-accent);
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+.nav button, .day {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.nav button { width: 2.75rem; color: var(--stage-accent); }
+.nav button:disabled { color: var(--stage-muted); opacity: .48; cursor: not-allowed; }
+.calendar button:enabled:not([aria-disabled]):active { transform: scale(.95); }
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+}
+.week [role="columnheader"] {
+  color: var(--stage-muted);
+  font-size: .8125rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  padding-bottom: .5rem;
+}
+.week [role="gridcell"], .placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(2.25rem, 14cqi, 2.875rem);
+}
+.day {
+  width: min(100%, 2.625rem);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.day[aria-disabled] {
+  color: var(--stage-muted);
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-color: var(--color-field-border);
+  cursor: not-allowed;
+}
+.day:not([aria-pressed="true"]):hover { transition-property: transform, box-shadow, background-color; }
+.day[aria-current] { box-shadow: inset 0 0 0 1px var(--stage-muted); }
+.day[aria-pressed="true"] {
+  color: var(--stage-on-accent);
+  background: var(--stage-accent);
+  box-shadow: 0 2px 6px rgb(28 63 148 / 20%);
+}
+@media (hover: hover) {
+  .nav button:enabled:hover { background: var(--stage-bg); }
+  .day:not([aria-disabled], [aria-pressed="true"]):hover {
+    background: var(--color-aqua-100);
+    color: var(--color-navy-900);
+  }
+}
+.pages { position: relative; }
+.pages[data-back="true"] { --shift: -8px; }
+.days[data-motion] { animation: slide 250ms var(--smooth) both; }
+.days[data-motion="out"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation-name: leave;
+}
+@keyframes slide {
+  from { opacity: 0; transform: translateX(var(--shift)); filter: blur(3px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@keyframes leave {
+  from { opacity: 1; transform: translateX(0); filter: blur(0); }
+  to { opacity: 0; transform: translateX(calc(-1 * var(--shift))); filter: blur(3px); }
+}
+.foot {
+  background: linear-gradient(90deg, transparent, var(--stage-border) 20% 80%, transparent) top / 100% 1px no-repeat;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  font-size: .875rem;
+  color: var(--stage-muted);
+  flex-wrap: wrap;
+}
+.foot strong { font-weight: 600; color: var(--color-navy-700); }
+.swap { display: inline-grid; position: relative; white-space: nowrap; justify-items: start; }
+.swap[data-end] { justify-items: end; }
+.swap [data-enter="true"] { animation: soften 200ms ease-in-out both; }
+.swap [aria-hidden] { position: absolute; top: 0; pointer-events: none; animation: soften 200ms ease-in-out reverse both; }
+.swap [aria-hidden]::before { content: attr(data-label); }
+@keyframes soften {
+  from { opacity: 0; filter: blur(2px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calendar button, .calendar button:enabled:not([aria-disabled]):active { transform: none; transition: none; }
+  .days[data-motion], .swap [data-enter="true"] { animation: none; }
+  .days[data-motion="out"], .swap [aria-hidden] { display: none; }
+}

@@ -2,6 +2,7 @@
 
 import { Sun, Sunset } from "lucide-react";
 import { Alert, Button, EmptyState, Skeleton, cn } from "../ui";
+import { navigateChoices } from "../ui/choice-navigation";
 import { formatTime } from "../lib/format";
 
 export function TimeSlots({ slots, value, onChange, loading, error, onRetry, emptyAction }: {
@@ -15,8 +16,15 @@ export function TimeSlots({ slots, value, onChange, loading, error, onRetry, emp
 }) {
   if (loading) {
     return (
-      <div className="grid grid-cols-3 gap-2" role="status" aria-label="Cargando horarios">
-        {Array.from({ length: 9 }, (_, i) => <Skeleton key={i} className="h-11 rounded-xl" />)}
+      <div className="space-y-6" role="status" aria-label="Cargando horarios">
+        {["am", "pm"].map((part) => (
+          <div key={part}>
+            <Skeleton className="h-5 w-24" />
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-11 rounded-lg" />)}
+            </div>
+          </div>
+        ))}
       </div>
     );
   }
@@ -33,7 +41,7 @@ export function TimeSlots({ slots, value, onChange, loading, error, onRetry, emp
   ].filter((g) => g.items.length);
 
   return (
-    <div className="space-y-6" role="radiogroup" aria-label="Horarios disponibles">
+    <div className="space-y-6" role="radiogroup" onKeyDown={navigateChoices} aria-label="Horarios disponibles">
       {groups.map(({ label, icon: Icon, items }) => (
         <div key={label}>
           <p className="flex items-center gap-2 text-sm font-medium text-muted"><Icon className="size-4" aria-hidden />{label}</p>
@@ -46,10 +54,11 @@ export function TimeSlots({ slots, value, onChange, loading, error, onRetry, emp
                   type="button"
                   role="radio"
                   aria-checked={selected}
+                  tabIndex={(value && slots.includes(value) ? selected : time === slots[0]) ? 0 : -1}
                   onClick={() => onChange(time)}
                   style={{ animationDelay: `${Math.min(index, 4) * 25}ms` }}
                   className={cn(
-                    "h-11 cursor-pointer rounded-lg text-sm font-medium tabular-nums transition-[background-color,color,box-shadow,translate] duration-200 motion-safe:animate-fade",
+                    "h-11 cursor-pointer rounded-lg text-sm font-medium tabular-nums transition-[box-shadow,translate] duration-200 motion-safe:animate-fade",
                     selected ? "bg-navy text-white shadow-action" : "bg-white text-ink ring-1 ring-stone motion-safe:hover:-translate-y-px hover:bg-navy-50 hover:ring-navy-200",
                   )}
                 >

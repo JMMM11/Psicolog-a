@@ -1,0 +1,2475 @@
+{
+ "url": "http://localhost:3210/servicios",
+ "at": "2026-12-24T03:56:40.227Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.7,
+    0.21,
+    0.97,
+    1
+   ],
+   "motion": {
+    "elements": 19,
+    "css": 16,
+    "transitions": 1,
+    "scripted": 2,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3553,
+     "screens": 3.9,
+     "words": 469,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 36,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2F_next%2Fstatic%2Fmedia%2Fdetalle-co"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Servicios y tarifas",
+     "words": 3,
+     "chars": 19,
+     "lines": 1,
+     "size": 72,
+     "vw": 5,
+     "font": "Fraunces",
+     "weight": 400,
+     "tracking": -0.04,
+     "leading": 1.05,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.45,
+     "top": 320,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Servicios y tarifas",
+     "words": 3,
+     "lines": 1,
+     "size": 72,
+     "font": "Fraunces"
+    },
+    "headings": [
+     {
+      "text": "Servicios y tarifas",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 320,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Cuánto cuesta una sesión de psicología en Panamá?",
+      "words": 8,
+      "chars": 50,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 649,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Terapia individual",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 834,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$55",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 848,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Terapia de pareja",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 966,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$80",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.04,
+      "top": 980,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Primera consulta",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 1098,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$60",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.04,
+      "top": 1124,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Tu primera consulta",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 1751,
+      "mixedFonts": [
+       "Fraunces",
+       "Fraunces italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Hablamos?",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 2265,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Empezamos a hablar?",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 2739,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Andrea Valdés Andrea Valdés",
+      "words": 4,
+      "chars": 27,
+      "lines": 1,
+      "size": 193,
+      "vw": 13.4,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.82,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 3304,
+      "gradientText": true,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 12,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 3,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 1
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.9,
+       "mono": false
+      },
+      {
+       "family": "Fraunces",
+       "share": 0.1,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      28,
+      48,
+      64,
+      72,
+      193
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.9
+     },
+     "measureChars": 52,
+     "max": {
+      "size": 193,
+      "vw": 13.4,
+      "font": "Fraunces",
+      "text": "Andrea Valdés"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.03,
+     "smallText": 2
+    },
+    "eyebrows": [],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 20,
+      "top": 834
+     },
+     {
+      "text": "02",
+      "size": 20,
+      "top": 966
+     },
+     {
+      "text": "03",
+      "size": 20,
+      "top": 1098
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f2f6fc",
+       "top": 0,
+       "hsl": {
+        "h": 216,
+        "s": 0.63,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#0e2257",
+       "top": 1655,
+       "hsl": {
+        "h": 224,
+        "s": 0.72,
+        "l": 0.2
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#495b75",
+       "share": 0.37
+      },
+      {
+       "color": "#b9cdf6",
+       "share": 0.22
+      },
+      {
+       "color": "#dce6fb",
+       "share": 0.16
+      },
+      {
+       "color": "#0e2257",
+       "share": 0.07
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#b9cdf6",
+      "hsl": {
+       "h": 220,
+       "s": 0.77,
+       "l": 0.85
+      },
+      "fg": "#b9cdf6"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 18,
+     "inHero": 2,
+     "radius": 0,
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 12,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Saltar al contenido",
+      "Agendar cita"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 5,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "div.page-header-module__Ztw6Wq__media → rgba(14, 34, 87, 0.05) 0px 4px 8px 0px, rgba(14, 34, 87, 0.1) 0px 16px 40px 0px,",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 4,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.page-header-module__Ztw6Wq__header.page-header-module__Z → radial-gradient(50% 70% at 85% 20%, rgba(108, 196, 234, 0.15), rgba(0, 0, 0, 0)), radial-gradient(40% 50% at 0",
+      "section#proceso.landing-section.coast → radial-gradient(at 84% 120%, rgb(28, 63, 148), rgba(0, 0, 0, 0) 60%), none",
+      "section#contacto.landing-section.bg-linear-to-br → linear-gradient(to right bottom in oklab, rgb(242, 246, 252) 0%, rgb(238, 243, 253) 50%, rgb(236, 248, 253) 10",
+      "footer.coast.site-footer-module__zCkeka__footer → radial-gradient(55% 60% at 85% 0%, rgba(43, 95, 217, 0.3), rgba(0, 0, 0, 0)), radial-gradient(45% 55% at 0% 10"
+     ],
+     "gradientText": 0,
+     "hairlines": 8,
+     "hairlineSamples": [
+      "div.page-header-module__Ztw6Wq__header.page-header-module__Z 1440px",
+      "ul.mt-8.divide-y 1136px",
+      "li.group.relative 1136px",
+      "li.group.relative 1136px",
+      "details#motivos.group.mt-6 1136px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 3,
+     "roundedMedia": 1,
+     "mediaRadius": 999,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 0.61
+     },
+     {
+      "type": "img",
+      "ratio": 0.14
+     }
+    ],
+    "nav": {
+     "links": 9,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": true,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "fraunces",
+     "inter",
+     "inter fallback"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3553,
+    "margins": {
+     "left": 152,
+     "right": 143
+    },
+    "sections": [
+     {
+      "sel": "div.page-header-module__Ztw6Wq__header.page-header-module__Z",
+      "tag": "div",
+      "top": 0,
+      "height": 553,
+      "words": 18,
+      "media": 1,
+      "middle": 517,
+      "heading": {
+       "text": "Servicios y tarifas",
+       "size": 72,
+       "tag": "h1"
+      },
+      "left": 152,
+      "right": 143,
+      "textLeft": 152,
+      "textRight": 725,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#servicios.landing-section.container-page",
+      "tag": "section",
+      "top": 553,
+      "height": 1102,
+      "words": 168,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "¿Cuánto cuesta una sesión de psicología en Panamá?",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 152,
+      "right": 200,
+      "textLeft": 152,
+      "textRight": 200,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#proceso.landing-section.coast",
+      "tag": "section",
+      "top": 1655,
+      "height": 514,
+      "words": 97,
+      "media": 0,
+      "middle": 185,
+      "heading": {
+       "text": "Tu primera",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 152,
+      "right": 155,
+      "textLeft": 152,
+      "textRight": 155,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contacto.landing-section.bg-linear-to-br",
+      "tag": "section",
+      "top": 2169,
+      "height": 483,
+      "words": 60,
+      "media": 0,
+      "middle": 28,
+      "heading": {
+       "text": "¿Hablamos?",
+       "size": 48,
+       "tag": "h2"
+      },
+      "left": 152,
+      "right": 181,
+      "textLeft": 152,
+      "textRight": 181,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.coast.site-footer-module__zCkeka__footer",
+      "tag": "footer",
+      "top": 2651,
+      "height": 901,
+      "words": 115,
+      "media": 3,
+      "middle": 0,
+      "heading": {
+       "text": "¿Empezamos a hablar?",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 152,
+      "right": 68,
+      "textLeft": 152,
+      "textRight": 179,
+      "fullBleed": true,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Servicios y tarifas",
+      "size": 72,
+      "top": 320,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 152,
+      "n": 7
+     },
+     {
+      "x": 390,
+      "n": 1
+     },
+     {
+      "x": 781,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.04,
+    "voidBox": {
+     "x": 480,
+     "y": 780,
+     "w": 960,
+     "h": 60
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.79,
+    0.25,
+    0.94,
+    0.94,
+    0.94
+   ],
+   "motion": {
+    "elements": 20,
+    "css": 16,
+    "transitions": 1,
+    "scripted": 3,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 4593,
+     "screens": 4.5,
+     "words": 466,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 36,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 1,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2F_next%2Fstatic%2Fmedia%2Fdetalle-co"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Servicios y tarifas",
+     "words": 3,
+     "chars": 19,
+     "lines": 1,
+     "size": 44,
+     "vw": 5.7,
+     "font": "Fraunces",
+     "weight": 400,
+     "tracking": -0.04,
+     "leading": 1.05,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 156,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Servicios y tarifas",
+     "words": 3,
+     "lines": 1,
+     "size": 44,
+     "font": "Fraunces"
+    },
+    "headings": [
+     {
+      "text": "Servicios y tarifas",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 44,
+      "vw": 5.7,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 156,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Cuánto cuesta una sesión de psicología en Panamá?",
+      "words": 8,
+      "chars": 50,
+      "lines": 3,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.47,
+      "top": 818,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Terapia individual",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.63,
+      "top": 1023,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$55",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.06,
+      "top": 1062,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Terapia de pareja",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.63,
+      "top": 1179,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$80",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 1206,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Primera consulta",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.63,
+      "top": 1311,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$60",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 1350,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Tu primera consulta",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2068,
+      "mixedFonts": [
+       "Fraunces",
+       "Fraunces italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Hablamos?",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.75,
+      "top": 2818,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Empezamos a hablar?",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3430,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Andrea Valdés Andrea Valdés",
+      "words": 4,
+      "chars": 27,
+      "lines": 1,
+      "size": 102.9,
+      "vw": 13.4,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.82,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 4325,
+      "gradientText": true,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 12,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 3,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 1
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.9,
+       "mono": false
+      },
+      {
+       "family": "Fraunces",
+       "share": 0.1,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      28,
+      38,
+      44,
+      103
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.9
+     },
+     "measureChars": 64,
+     "max": {
+      "size": 102.9,
+      "vw": 13.4,
+      "font": "Fraunces",
+      "text": "Andrea Valdés"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.04,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "50 min",
+      "above": "$55",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1038
+     },
+     {
+      "text": "75 min",
+      "above": "$80",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1182
+     },
+     {
+      "text": "60 min",
+      "above": "$60",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 1326
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f2f6fc",
+       "top": 0,
+       "hsl": {
+        "h": 216,
+        "s": 0.63,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#0e2257",
+       "top": 1972,
+       "hsl": {
+        "h": 224,
+        "s": 0.72,
+        "l": 0.2
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#495b75",
+       "share": 0.35
+      },
+      {
+       "color": "#b9cdf6",
+       "share": 0.22
+      },
+      {
+       "color": "#dce6fb",
+       "share": 0.16
+      },
+      {
+       "color": "#1c3f94",
+       "share": 0.08
+      },
+      {
+       "color": "#0e2257",
+       "share": 0.07
+      }
+     ],
+     "button": {
+      "bg": "#b9cdf6",
+      "hsl": {
+       "h": 220,
+       "s": 0.77,
+       "l": 0.85
+      },
+      "fg": "#b9cdf6"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 18,
+     "inHero": 2,
+     "radius": 0,
+     "height": 36,
+     "withShadow": 0,
+     "withGradient": 12,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Saltar al contenido",
+      "Agendar cita"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 5,
+     "shadowOverlay": 2,
+     "shadowSamples": [
+      "div.page-header-module__Ztw6Wq__media → rgba(14, 34, 87, 0.05) 0px 4px 8px 0px, rgba(14, 34, 87, 0.1) 0px 16px 40px 0px,",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 4,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.page-header-module__Ztw6Wq__header.page-header-module__Z → radial-gradient(50% 70% at 85% 20%, rgba(108, 196, 234, 0.15), rgba(0, 0, 0, 0)), radial-gradient(40% 50% at 0",
+      "section#proceso.landing-section.coast → radial-gradient(at 84% 120%, rgb(28, 63, 148), rgba(0, 0, 0, 0) 60%), none",
+      "section#contacto.landing-section.bg-linear-to-br → linear-gradient(to right bottom in oklab, rgb(242, 246, 252) 0%, rgb(238, 243, 253) 50%, rgb(236, 248, 253) 10",
+      "footer.coast.site-footer-module__zCkeka__footer → radial-gradient(55% 60% at 85% 0%, rgba(43, 95, 217, 0.3), rgba(0, 0, 0, 0)), radial-gradient(45% 55% at 0% 10"
+     ],
+     "gradientText": 0,
+     "hairlines": 8,
+     "hairlineSamples": [
+      "div.page-header-module__Ztw6Wq__header.page-header-module__Z 768px",
+      "ul.mt-8.divide-y 704px",
+      "li.group.relative 704px",
+      "li.group.relative 704px",
+      "details#motivos.group.mt-6 704px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 1,
+     "roundedMedia": 1,
+     "mediaRadius": 999,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 0.7
+     },
+     {
+      "type": "img",
+      "ratio": 0.2
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "fraunces",
+     "inter"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 4593,
+    "margins": {
+     "left": 32,
+     "right": 32
+    },
+    "sections": [
+     {
+      "sel": "div.page-header-module__Ztw6Wq__header.page-header-module__Z",
+      "tag": "div",
+      "top": 0,
+      "height": 722,
+      "words": 18,
+      "media": 1,
+      "middle": 139,
+      "heading": {
+       "text": "Servicios y tarifas",
+       "size": 44,
+       "tag": "h1"
+      },
+      "left": 32,
+      "right": 24,
+      "textLeft": 32,
+      "textRight": 221,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#servicios.landing-section.container-page",
+      "tag": "section",
+      "top": 722,
+      "height": 1250,
+      "words": 165,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "¿Cuánto cuesta una sesión de psicología en Panamá?",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 38,
+      "textLeft": 32,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#proceso.landing-section.coast",
+      "tag": "section",
+      "top": 1972,
+      "height": 749,
+      "words": 97,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tu primera",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 142,
+      "textLeft": 32,
+      "textRight": 142,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contacto.landing-section.bg-linear-to-br",
+      "tag": "section",
+      "top": 2722,
+      "height": 636,
+      "words": 60,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "¿Hablamos?",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 77,
+      "textLeft": 32,
+      "textRight": 77,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.coast.site-footer-module__zCkeka__footer",
+      "tag": "footer",
+      "top": 3358,
+      "height": 1235,
+      "words": 115,
+      "media": 3,
+      "middle": 0,
+      "heading": {
+       "text": "¿Empezamos a hablar?",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 4,
+      "textLeft": 32,
+      "textRight": 44,
+      "fullBleed": true,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Servicios y tarifas",
+      "size": 44,
+      "top": 156,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 7
+     },
+     {
+      "x": 224,
+      "n": 1
+     },
+     {
+      "x": 427,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.83,
+    0.37,
+    0.65,
+    0.96,
+    0.84,
+    0.96,
+    0.94
+   ],
+   "motion": {
+    "elements": 36,
+    "css": 32,
+    "transitions": 1,
+    "scripted": 3,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 5153,
+     "screens": 6.1,
+     "words": 466,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 36,
+     "sections": 4,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 1,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=%2F_next%2Fstatic%2Fmedia%2Fdetalle-co"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Servicios y tarifas",
+     "words": 3,
+     "chars": 19,
+     "lines": 1,
+     "size": 35.1,
+     "vw": 9,
+     "font": "Fraunces",
+     "weight": 400,
+     "tracking": -0.04,
+     "leading": 1.05,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 156,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Servicios y tarifas",
+     "words": 3,
+     "lines": 1,
+     "size": 35.1,
+     "font": "Fraunces"
+    },
+    "headings": [
+     {
+      "text": "Servicios y tarifas",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 35.1,
+      "vw": 9,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.04,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 156,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Cuánto cuesta una sesión de psicología en Panamá?",
+      "words": 8,
+      "chars": 50,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 652,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Terapia individual",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 849,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$55",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 959,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Terapia de pareja",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1048,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$80",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 1158,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Primera consulta",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.025,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1247,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "$60",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.11,
+      "top": 1357,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Tu primera consulta",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2199,
+      "mixedFonts": [
+       "Fraunces",
+       "Fraunces italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Elige sesión y horario",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.73,
+      "top": 2352,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Recibe la confirmación",
+      "words": 3,
+      "chars": 22,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.73,
+      "top": 2494,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Nos conocemos",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.73,
+      "top": 2660,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Hablamos?",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2982,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "¿Empezamos a hablar?",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.035,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3817,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Andrea Valdés Andrea Valdés",
+      "words": 4,
+      "chars": 27,
+      "lines": 1,
+      "size": 52.3,
+      "vw": 13.4,
+      "font": "Fraunces",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.82,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 4869,
+      "gradientText": true,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 15,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 3,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 1
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.9,
+       "mono": false
+      },
+      {
+       "family": "Fraunces",
+       "share": 0.1,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      20,
+      24,
+      35,
+      36,
+      52
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 16,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 6.9
+     },
+     "measureChars": 45,
+     "max": {
+      "size": 52.3,
+      "vw": 13.4,
+      "font": "Fraunces",
+      "text": "Andrea Valdés"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.04,
+     "smallText": 2
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f2f6fc",
+       "top": 0,
+       "hsl": {
+        "h": 216,
+        "s": 0.63,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#0e2257",
+       "top": 2135,
+       "hsl": {
+        "h": 224,
+        "s": 0.72,
+        "l": 0.2
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#495b75",
+       "share": 0.35
+      },
+      {
+       "color": "#b9cdf6",
+       "share": 0.22
+      },
+      {
+       "color": "#dce6fb",
+       "share": 0.16
+      },
+      {
+       "color": "#1c3f94",
+       "share": 0.08
+      },
+      {
+       "color": "#0e2257",
+       "share": 0.07
+      }
+     ],
+     "button": {
+      "bg": "#b9cdf6",
+      "hsl": {
+       "h": 220,
+       "s": 0.77,
+       "l": 0.85
+      },
+      "fg": "#b9cdf6"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 18,
+     "inHero": 2,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 12,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Saltar al contenido",
+      "Agendar cita"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 5,
+     "shadowOverlay": 1,
+     "shadowSamples": [
+      "div.page-header-module__Ztw6Wq__media → rgba(14, 34, 87, 0.05) 0px 4px 8px 0px, rgba(14, 34, 87, 0.1) 0px 16px 40px 0px,",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 9,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.page-header-module__Ztw6Wq__header.page-header-module__Z → radial-gradient(50% 70% at 85% 20%, rgba(108, 196, 234, 0.15), rgba(0, 0, 0, 0)), radial-gradient(40% 50% at 0",
+      "section#proceso.landing-section.coast → radial-gradient(at 84% 120%, rgb(28, 63, 148), rgba(0, 0, 0, 0) 60%), none",
+      "section#contacto.landing-section.bg-linear-to-br → linear-gradient(to right bottom in oklab, rgb(242, 246, 252) 0%, rgb(238, 243, 253) 50%, rgb(236, 248, 253) 10",
+      "footer.coast.site-footer-module__zCkeka__footer → radial-gradient(55% 60% at 85% 0%, rgba(43, 95, 217, 0.3), rgba(0, 0, 0, 0)), radial-gradient(45% 55% at 0% 10"
+     ],
+     "gradientText": 0,
+     "hairlines": 8,
+     "hairlineSamples": [
+      "div.page-header-module__Ztw6Wq__header.page-header-module__Z 390px",
+      "ul.mt-8.divide-y 358px",
+      "li.group.relative 358px",
+      "li.group.relative 358px",
+      "details#motivos.group.mt-6 358px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 1,
+     "roundedMedia": 1,
+     "mediaRadius": 999,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 0.7
+     },
+     {
+      "type": "img",
+      "ratio": 0.19
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "fraunces",
+     "inter"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 5153,
+    "margins": {
+     "left": 16,
+     "right": 18
+    },
+    "sections": [
+     {
+      "sel": "div.page-header-module__Ztw6Wq__header.page-header-module__Z",
+      "tag": "div",
+      "top": 0,
+      "height": 588,
+      "words": 18,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Servicios y tarifas",
+       "size": 35,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 76,
+      "textLeft": 16,
+      "textRight": 76,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.grid.items-center",
+      "tag": "div",
+      "top": 652,
+      "height": 140,
+      "words": 30,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "¿Cuánto cuesta una sesión de psicología en Panamá?",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 31,
+      "textLeft": 16,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "ul.mt-8.divide-y",
+      "tag": "ul",
+      "top": 824,
+      "height": 598,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Terapia individual",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 16,
+      "right": 18,
+      "textLeft": 16,
+      "textRight": 18,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "details#motivos.group.mt-6",
+      "tag": "details",
+      "top": 1446,
+      "height": 625,
+      "words": 81,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ansiedad y estrés",
+       "size": 16,
+       "tag": "h3"
+      },
+      "left": 16,
+      "right": 33,
+      "textLeft": 16,
+      "textRight": 33,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#proceso.landing-section.coast",
+      "tag": "section",
+      "top": 2135,
+      "height": 784,
+      "words": 97,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tu primera",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 17,
+      "textLeft": 16,
+      "textRight": 17,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contacto.landing-section.bg-linear-to-br",
+      "tag": "section",
+      "top": 2918,
+      "height": 827,
+      "words": 60,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "¿Hablamos?",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 29,
+      "textLeft": 16,
+      "textRight": 29,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "svg",
+      "tag": "svg",
+      "top": 4644,
+      "height": 256,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.container-page",
+      "tag": "div",
+      "top": 3753,
+      "height": 1116,
+      "words": 85,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "¿Empezamos a hablar?",
+       "size": 36,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 19,
+      "textLeft": 16,
+      "textRight": 19,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.container-page",
+      "tag": "div",
+      "top": 4912,
+      "height": 149,
+      "words": 26,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 24,
+      "textLeft": 16,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Servicios y tarifas",
+      "size": 35,
+      "top": 156,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 16,
+      "n": 8
+     },
+     {
+      "x": 138,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "mixed-font-headline",
+   "width": 1440,
+   "message": "1 headline(s) switch typeface or to italic mid-line (the \"one italic serif word\" move).",
+   "fix": "Set the whole headline in one face. Emphasis comes from the words.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>."
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "4 gradient fill(s): div.page-header-module__Ztw6Wq__header.page-header-module__Z → radial-gradient(50% 70% at 85% 20%, rgba(108, 196, 234, 0.15), rgba(0, 0, 0, 0)), radial-gradient(40% 50% at 0 | section#proceso.landing-section.coast → radial-gradient(at 84% 120%, rgb(28, 63, 148), rgba(0, 0, 0, 0) 60%), none | section#contacto.landing-section.bg-linear-to-br → linear-gradient(to right bottom in oklab, rgb(242, 246, 252) 0%, rgb(238, 243, 253) 50%, rgb(236, 248, 253) 10",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "5 box-shadow(s) on elements at rest: div.page-header-module__Ztw6Wq__media → rgba(14, 34, 87, 0.05) 0px 4px 8px 0px, rgba(14, 34, 87, 0.1) 0px 16px 40px 0px, | a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | a.group/btn.relative → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with gradient fill.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "8 thin rule(s)/divider line(s): div.page-header-module__Ztw6Wq__header.page-header-module__Z 1440px | ul.mt-8.divide-y 1136px | li.group.relative 1136px | li.group.relative 1136px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "pill-nav",
+   "width": 1440,
+   "message": "Floating rounded pill navigation.",
+   "fix": "Use a plain bar: wordmark left, a few links, one action."
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "12 different font sizes (12, 14, 15, 16, 18, 20, 24, 28, 48, 64, 72, 193).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "grey-body",
+   "width": 1440,
+   "message": "The running text is a soft grey on its ground (6.9:1).",
+   "fix": "Set body copy in the full ink (7:1 or more). Keep the muted ink for secondary notes; pages read thin and unfinished when everything is grey.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 2 picture(s) on the page (2 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 1440,
+   "message": "2 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"Terapia individual\" (screen 1, 100% hidden); \"$55\" (screen 1, 100% hidden); \"Terapia de pareja\" (screen 2, 100% hidden); \"$80\" (screen 2, 100% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "1 headline(s) wrap past two lines at 768px: \"¿Cuánto cuesta una sesión de psicología en Panam\" → 3 lines (8 words, 38.4px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 768,
+   "message": "3 eyebrow/kicker label(s) above headings: \"50 min\" above \"$55\"; \"75 min\" above \"$80\"; \"60 min\" above \"$60\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "D:\\Repositorios\\Psicolog-a\\.taste-skill\\tabbar\\desktop-fold.jpg",
+   "pages": [
+    "D:\\Repositorios\\Psicolog-a\\.taste-skill\\tabbar\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "D:\\Repositorios\\Psicolog-a\\.taste-skill\\tabbar\\tablet-fold.jpg",
+   "pages": [
+    "D:\\Repositorios\\Psicolog-a\\.taste-skill\\tabbar\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "D:\\Repositorios\\Psicolog-a\\.taste-skill\\tabbar\\mobile-fold.jpg",
+   "pages": [
+    "D:\\Repositorios\\Psicolog-a\\.taste-skill\\tabbar\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

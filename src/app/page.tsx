@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { getAvailability, listAvailableSlots, listServices } from "@/lib/mock-db";
+import { findNextOpenings, listServices } from "@/lib/agenda";
 import { Faq } from "@/components/landing/faq";
+import { Concerns } from "@/components/landing/concerns";
 import { DriftBand } from "@/components/landing/drift-band";
 import { Hero } from "@/components/landing/hero";
 import { Benefits, BookingCta, PracticeInfo } from "@/components/landing/home-sections";
@@ -8,32 +9,27 @@ import { JsonLd } from "@/components/landing/json-ld";
 import { Openings, type Opening } from "@/components/landing/openings";
 import { Services } from "@/components/landing/services";
 import { SiteShell } from "@/components/landing/site-shell";
-import { addDays, getClinicDate } from "@/components/lib/format";
+import { getClinicDate } from "@/components/lib/format";
 import { site } from "@/components/site-config";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Primeros huecos libres a partir de mañana (las reservas requieren 24 h de antelación). */
-function nextOpenings(serviceId: string, today: string, count = 3): Opening[] {
-  const { blockedDates, rules } = getAvailability();
-  const openings: Opening[] = [];
-  for (let offset = 1; offset <= 21 && openings.length < count; offset++) {
-    const date = addDays(today, offset);
-    if (blockedDates.some((b) => b.date === date) || !rules.length) continue;
-    const slots = listAvailableSlots(date, serviceId);
-    // Mostramos como mucho dos horarios por día para que se vean días distintos.
-    for (const time of slots.slice(0, 2)) if (openings.length < count) openings.push({ date, time });
+/** Primeros huecos libres a partir de mañana; si la agenda no responde, la portada se muestra igual. */
+async function nextOpenings(serviceId: string): Promise<Opening[]> {
+  try {
+    return await findNextOpenings(serviceId, 3);
+  } catch {
+    return [];
   }
-  return openings;
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   const today = getClinicDate();
-  const services = listServices().filter((s) => s.active);
+  const services = (await listServices().catch(() => [])).filter((s) => s.active);
   const featured = services.find((s) => s.id === "primera-consulta") ?? services[0] ?? null;
-  const openings = featured ? nextOpenings(featured.id, today) : [];
+  const openings = featured ? await nextOpenings(featured.id) : [];
 
   const structuredData = [
     {
@@ -71,8 +67,9 @@ export default function HomePage() {
       <JsonLd data={structuredData} />
       <Hero />
       <Benefits />
-      <PracticeInfo />
+      <Concerns />
       <DriftBand />
+      <PracticeInfo />
       <Services services={services}>
         {featured && <Openings openings={openings} service={featured} today={today} />}
       </Services>

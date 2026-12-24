@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Privacidad, confidencialidad y cancelaciones",
   description: "Cómo protejo tus datos y lo que compartes en terapia, cuáles son tus derechos y las condiciones para cancelar o reprogramar una cita sin costo.",
   alternates: { canonical: "/privacidad" },
-  openGraph: { url: "/privacidad", title: "Privacidad y cancelaciones | Andrea Valdés, psicóloga" },
+  openGraph: { url: "/privacidad", images: ["/opengraph-image"], title: "Privacidad y cancelaciones | Andrea Valdés, psicóloga" },
 };
 
 // PLACEHOLDER legal: revisar con un abogado antes de publicar (Ley 81 de 2019 de Panamá y su reglamento).

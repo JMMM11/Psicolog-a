@@ -6,7 +6,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme {
+@theme static {
   /* Superficies: blanco y grises azulados */
   --color-paper: #ffffff;
   --color-sand: #f2f6fc;
@@ -17,26 +17,65 @@
   --color-navy-50: #eef3fd;
   --color-navy-100: #dce6fb;
   --color-navy-200: #b9cdf6;
-  --color-navy: #2b5fd9;
+  --color-navy-300: #8faef2;
+  --color-navy-400: #5e88e7;
+  --color-navy-500: #2b5fd9;
+  --color-navy: var(--color-navy-500);
   --color-navy-600: #234fb8;
   --color-navy-700: #1c3f94;
+  --color-navy-800: #153071;
   --color-navy-900: #0e2257;
+  --color-navy-950: #081638;
+
+  /* Coral (segundo acento, el toque cálido). Solo decorativo: no alcanza contraste para texto pequeño. */
+  --color-coral-50: #fff3ee;
+  --color-coral-100: #ffe3d8;
+  --color-coral-200: #fcc6b0;
+  --color-coral-300: #f7a587;
+  --color-coral-400: #f08765;
+  --color-coral: var(--color-coral-400);
+  --color-coral-500: #dc6a48;
 
   /* Celeste (acento). Para texto usar aqua-700: #6cc4ea no alcanza contraste AA sobre blanco. */
   --color-aqua-50: #ecf8fd;
   --color-aqua-100: #d3effa;
   --color-aqua-200: #a9def4;
-  --color-aqua: #6cc4ea;
+  --color-aqua-300: #6cc4ea;
+  --color-aqua: var(--color-aqua-300);
+  --color-aqua-400: #47add9;
+  --color-aqua-500: #2c91bf;
+  --color-aqua-600: #237ca8;
   --color-aqua-700: #17668f;
+  --color-aqua-800: #115070;
+  --color-aqua-900: #0f3c58;
+  --color-aqua-950: #092338;
 
   /* Texto */
   --color-ink: #0f1d33;
-  --color-muted: #51617a;
+  --color-muted: #495b75;
 
   /* Estados */
-  --color-success: #2f7a55;
-  --color-warning: #9a6a12;
-  --color-danger: #b23b30;
+  --color-success: #215e42;
+  --color-success-surface: #e8f3ec;
+  --color-success-border: #b2d3c0;
+  --color-warning: #754f0b;
+  --color-warning-surface: #fbf1dc;
+  --color-warning-border: #ead4a6;
+  --color-danger: #9b352b;
+  --color-danger-surface: #f9e7e5;
+  --color-danger-border: #e8bbb6;
+  --color-danger-strong: #79271e;
+
+  --color-surface: var(--color-paper);
+  --color-surface-subtle: var(--color-sand);
+  --color-border: var(--color-linen);
+  --color-field-border: #7b8ca6;
+  --color-body: var(--color-ink);
+  --color-heading: var(--color-navy-900);
+  --color-action: var(--color-navy-500);
+  --color-action-hover: var(--color-navy-600);
+  --color-action-active: var(--color-navy-700);
+  --color-focus: var(--color-navy-600);
 
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
@@ -58,6 +97,18 @@
   --animate-fade: fade 0.4s ease-out both;
   --animate-pop: pop 0.35s var(--ease-out-soft) both;
   --animate-draw: draw 320ms var(--ease-out-soft) both;
+}
+
+@supports (color: color-mix(in oklch, red, blue)) {
+  :root {
+    --color-navy-300: color-mix(in oklch, var(--color-navy-200) 67%, var(--color-navy-500));
+    --color-navy-400: color-mix(in oklch, var(--color-navy-200) 33%, var(--color-navy-500));
+    --color-navy-800: color-mix(in oklch, var(--color-navy-700), var(--color-navy-900));
+    --color-aqua-400: color-mix(in oklch, var(--color-aqua-300) 75%, var(--color-aqua-700));
+    --color-aqua-500: color-mix(in oklch, var(--color-aqua-300), var(--color-aqua-700));
+    --color-aqua-600: color-mix(in oklch, var(--color-aqua-300) 25%, var(--color-aqua-700));
+    --color-aqua-800: color-mix(in oklch, var(--color-aqua-700), var(--color-aqua-900));
+  }
 }
 
 /* ---------- Keyframes (fuera de @theme para que siempre se emitan) ---------- */
@@ -98,20 +149,36 @@
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-surface font-sans text-body antialiased;
     font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
-    @apply font-display text-ink;
+    @apply font-display text-heading;
     font-variation-settings: "SOFT" 100, "WONK" 0;
     text-wrap: balance;
   }
-  p { text-wrap: pretty; }
+  p, dd, li { text-wrap: pretty; }
+  p, h1, h2, h3, dd, address { overflow-wrap: anywhere; }
+  :is(input, textarea, select, button) { scroll-margin-block: 1rem; }
+  button:enabled, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :is(svg.lucide, svg.lucide *) {
+    stroke-width: 1.75px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  svg.lucide { flex-shrink: 0; }
+  * { scrollbar-color: var(--color-field-border) var(--color-surface-subtle); scrollbar-width: thin; }
+  html:has(dialog[open]) { overflow: hidden; }
+  @media (forced-colors: active) {
+    :focus-visible, [aria-current="page"], [aria-checked="true"] { outline: 2px solid Highlight; }
+  }
   ::selection { background: var(--color-aqua-200); color: var(--color-ink); }
 
   :focus-visible {
-    outline: 2px solid var(--color-navy);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -125,8 +192,10 @@
   width: 100%;
   margin-inline: auto;
   max-width: 1200px;
-  padding-inline: 1rem;
-  @media (width >= 48rem) { padding-inline: 2rem; }
+  --gutter: 1rem;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  @media (width >= 48rem) { --gutter: 2rem; }
 }
 
 @utility landing-title {
@@ -175,8 +244,14 @@
 }
 
 @utility skeleton {
-  background: var(--color-sand);
+  background: linear-gradient(110deg, var(--color-linen) 30%, var(--color-navy-50) 45%, var(--color-aqua-50) 50%, var(--color-linen) 70%) 0 0 / 240% 100%;
   border-radius: 0.5rem;
+  @media (prefers-reduced-motion: no-preference) { animation: skeleton-light 400ms ease-out both; }
+}
+
+@keyframes skeleton-light {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
 }
 
 /* Grano de papel muy sutil para las superficies grandes */
@@ -205,6 +280,56 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  [data-entered] [data-draw] { stroke-dasharray: 1; animation: var(--animate-draw); }
+  details[open] > :not(summary) { animation: var(--animate-fade); }
+  @media (pointer: fine) and (hover: hover) {
+    .booking-action:hover { transform: translate(var(--offset, 0px, 0px)); translate: none; }
+  }
+}
+
+.site-navigation {
+  top: max(.5rem, env(safe-area-inset-top));
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+@media (max-height: 32rem) and (max-width: 63.99rem) {
+  .site-navigation > div { height: 3.5rem; }
+  .site-navigation:has(~ main :is(input, textarea):focus) { visibility: hidden; }
+}
+
+a[href^="https://"]:not([aria-label])::after, a[target="_blank"][href^="/privacidad"]::after {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  vertical-align: -.15em;
+  margin-left: .2em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l8-8M5 4h7v7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[data-tip] { position: relative; }
+[data-tip]::before {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  z-index: 5;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  background: var(--color-heading);
+  color: var(--color-paper);
+  white-space: nowrap;
+  font-size: .875rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-tip]:focus-visible::before { visibility: visible; }
+@media (hover: hover) {
+  [data-tip]:hover::before { visibility: visible; }
+}
+
 dialog::backdrop {
   background: rgb(14 34 87 / 0.45);
   backdrop-filter: blur(3px);
@@ -214,6 +339,8 @@ dialog[open] { animation: var(--animate-pop); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -250,12 +377,12 @@ dialog[open] { animation: var(--animate-pop); }
 .js [data-reveal="words"].is-in .rw { opacity: 1; transform: none; filter: none; }
 
 /* ---------- Cursor del texto que se escribe ---------- */
-.caret { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.06em; background: var(--color-aqua); animation: caret 0.9s steps(1) infinite; }
+.caret { display: inline-block; width: 0.07em; height: 0.82em; margin-left: 0.06em; vertical-align: -0.06em; background: var(--color-aqua); animation: none; }
 .caret[data-done="true"] { animation: none; opacity: 0; transition: opacity 0.6s ease 0.8s; }
 @keyframes caret { 50% { opacity: 0; } }
 
 /* ---------- Cinta de especialidades ---------- */
-.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee { display: flex; width: max-content; animation: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Parallax de imágenes con scroll (navegadores que lo soportan) ---------- */
@@ -268,7 +395,7 @@ dialog[open] { animation: var(--animate-pop); }
 
 /* ---------- Marcador del mapa ---------- */
 .map-pin { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
-.map-pin::before { content: ""; position: absolute; inset: 0; border-radius: 999px; background: rgb(108 196 234 / 0.45); animation: pin-pulse 2.4s var(--ease-out-soft) infinite; }
+.map-pin::before { content: ""; position: absolute; inset: 0; border-radius: 999px; background: rgb(108 196 234 / 0.45); animation: none; }
 @keyframes pin-pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -286,3 +413,35 @@ html:not(.js) .shutter, .is-in > .shutter > span, .is-in .shutter > span { trans
 .wordmark-fill { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 0; background: url("/images/consultorio-editorial.webp") center 55% / cover; -webkit-background-clip: text; background-clip: text; clip-path: inset(calc((1 - var(--reveal, 1)) * 100%) 0 0 0); }
 .wordmark-edge { position: absolute; left: 0; right: 0; height: 2px; background: var(--color-aqua); bottom: calc(var(--reveal, 1) * 100%); opacity: calc((1 - var(--reveal, 1)) * 4); }
 @media (prefers-reduced-motion: reduce) { .shutter { display: none; } }
+
+/* ---------- Nav inferior del teléfono ---------- */
+@media (max-width: 63.98rem) {
+  /* Los avisos flotantes suben por encima del nav inferior. */
+  html:has([data-tabbar]) [data-toast-region] { bottom: calc(env(safe-area-inset-bottom) + 6.25rem); }
+  html:has([data-tabbar]) { scroll-padding-bottom: 6rem; }
+}
+
+/* ---------- Transiciones entre páginas (View Transitions de React 19.3 + Next 16) ---------- */
+::view-transition { pointer-events: none; }
+::view-transition-group(site-header),
+::view-transition-group(tab-bar) { animation: none; z-index: 100; }
+::view-transition-old(site-header),
+::view-transition-old(tab-bar) { display: none; }
+::view-transition-new(site-header),
+::view-transition-new(tab-bar) { animation: none; }
+
+::view-transition-old(.nav-forward) { --slide-offset: -60px; animation: 150ms ease-in both vt-fade reverse, 400ms var(--ease-out-soft, ease-out) both vt-slide reverse; }
+::view-transition-new(.nav-forward) { --slide-offset: 60px; animation: 220ms ease-out 120ms both vt-fade, 400ms var(--ease-out-soft, ease-out) both vt-slide; }
+::view-transition-old(.nav-back) { --slide-offset: 60px; animation: 150ms ease-in both vt-fade reverse, 400ms var(--ease-out-soft, ease-out) both vt-slide reverse; }
+::view-transition-new(.nav-back) { --slide-offset: -60px; animation: 220ms ease-out 120ms both vt-fade, 400ms var(--ease-out-soft, ease-out) both vt-slide; }
+::view-transition-old(.page-fade) { animation: 140ms ease-in both vt-fade reverse; }
+::view-transition-new(.page-fade) { animation: 240ms ease-out 80ms both vt-fade; }
+
+@keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vt-slide { from { translate: var(--slide-offset); } to { translate: 0; } }
+
+/* Sin desplazamientos para quien pide menos movimiento: solo el fundido. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.nav-forward), ::view-transition-old(.nav-back) { animation: 120ms ease-in both vt-fade reverse; }
+  ::view-transition-new(.nav-forward), ::view-transition-new(.nav-back) { animation: 160ms ease-out both vt-fade; }
+}

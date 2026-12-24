@@ -1,6 +1,12 @@
 import type { Appointment, AppointmentFilters, Availability } from "../types";
 
 export const CLINIC_TIME_ZONE = "America/Panama";
+/** Panamá usa UTC-5 todo el año (sin horario de verano), así que el desfase es fijo. */
+export const CLINIC_UTC_OFFSET = "-05:00";
+
+/** Las reservas en línea se aceptan desde mañana y hasta 60 días adelante. */
+export const BOOKING_MIN_DAYS_AHEAD = 1;
+export const BOOKING_WINDOW_DAYS = 60;
 
 export function getClinicDate(now = new Date()): string {
   const parts = new Intl.DateTimeFormat("en", {
@@ -12,6 +18,27 @@ export function getClinicDate(now = new Date()): string {
   return ["year", "month", "day"]
     .map((type) => parts.find((part) => part.type === type)?.value)
     .join("-");
+}
+
+/** Suma días a una fecha "AAAA-MM-DD" sin desplazarla por la zona horaria. */
+export function addDaysToDate(date: string, days: number): string {
+  const value = new Date(`${date}T12:00:00Z`);
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10);
+}
+
+/** Instante real en que empieza una cita (fecha y hora del consultorio). */
+export function clinicInstant(date: string, time: string): Date {
+  return new Date(`${date}T${time}:00${CLINIC_UTC_OFFSET}`);
+}
+
+/** Primer y último día que se pueden reservar en línea hoy. */
+export function bookingWindow(now = new Date()): { first: string; last: string } {
+  const today = getClinicDate(now);
+  return {
+    first: addDaysToDate(today, BOOKING_MIN_DAYS_AHEAD),
+    last: addDaysToDate(today, BOOKING_WINDOW_DAYS),
+  };
 }
 
 export function isCalendarDate(value: string): boolean {
@@ -82,6 +109,12 @@ export function filterAppointments(
     (!status || appointment.status === status) &&
     (!serviceId || appointment.serviceId === serviceId),
   );
+}
+
+/** Código legible de reserva a partir del id de la cita: "AV-1A2B-3C4D". */
+export function bookingCode(id: string): string {
+  const clean = id.replace(/[^a-z0-9]/gi, "").toUpperCase();
+  return `AV-${clean.slice(0, 4)}-${clean.slice(4, 8)}`;
 }
 
 export function formatCurrency(amount: number, currency = "USD"): string {

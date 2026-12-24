@@ -11,7 +11,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Psicóloga en Ciudad de Panamá y en línea | Andrea Valdés", template: "%s | Andrea Valdés, psicóloga" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
+  title: { default: "Psicóloga en Ciudad de Panamá y en línea | Andrea Valdés", template: "%s | Andrea Valdés" },
   description: site.description,
   applicationName: site.shortName,
   authors: [{ name: site.name }],
@@ -30,7 +31,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b5fd9",
+  themeColor: "#eef3fd",
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
   colorScheme: "light",
 };
 

@@ -73,7 +73,7 @@ export function AvailabilityEditor() {
   }, [saved, current]);
 
   const hasErrors = !!week && DAYS.some(({ dow }) => (week[dow] ?? []).some((_, i) => rangeError(week[dow] ?? [], i)));
-  const weeklyHours = week ? Object.values(week).flat().reduce((sum, r) => sum + Math.max(0, timeToMinutes(r.endTime) - timeToMinutes(r.startTime)), 0) / 60 : 0;
+  const weeklyHours = week && !hasErrors ? Object.values(week).flat().reduce((sum, r) => sum + Math.max(0, timeToMinutes(r.endTime) - timeToMinutes(r.startTime)), 0) / 60 : 0;
 
   // Aviso al salir con cambios sin guardar
   useEffect(() => {
@@ -96,7 +96,7 @@ export function AvailabilityEditor() {
   }
 
   function addBlocked() {
-    if (!newBlock.date || blocked.some((b) => b.date === newBlock.date)) return;
+    if (!week || !newBlock.date || pastDate || duplicateDate) return;
     setBlocked((all) => [...all, { date: newBlock.date, ...(newBlock.reason.trim() ? { reason: newBlock.reason.trim() } : {}) }].sort((a, b) => a.date.localeCompare(b.date)));
     setNewBlock({ date: "", reason: "" });
   }
@@ -115,6 +115,7 @@ export function AvailabilityEditor() {
     }
   }
 
+  const pastDate = !!newBlock.date && newBlock.date < today;
   const duplicateDate = !!newBlock.date && blocked.some((b) => b.date === newBlock.date);
 
   return (
@@ -122,22 +123,31 @@ export function AvailabilityEditor() {
       <AdminPageHeader title="Disponibilidad" description="Define tus días y horas de atención y bloquea fechas concretas. Los pacientes solo ven los huecos libres." />
       {loadError && <Alert tone="error" title="No se pudo cargar la disponibilidad" className="mb-6" action={<Button size="sm" variant="secondary" onClick={() => void load()}>Reintentar</Button>}>{loadError}</Alert>}
 
-      <div className="grid gap-6 pb-28 2xl:grid-cols-[1.4fr_1fr]">
+      <fieldset hidden={!!loadError} disabled={saving || !week} className="grid min-w-0 gap-6 pb-40 2xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader>
             <div>
               <CardTitle>Horario semanal</CardTitle>
-              <p className="mt-0.5 text-sm text-muted">{week ? `${weeklyHours.toLocaleString("es-PA")} horas de atención por semana` : "Cargando…"}</p>
+              <p className="mt-0.5 text-sm text-muted">{hasErrors ? "Revisa las horas marcadas." : week ? `${weeklyHours.toLocaleString("es-PA")} horas de atención por semana` : "Cargando…"}</p>
             </div>
           </CardHeader>
           <div className="divide-y divide-linen">
             {!week ? (
-              <div className="space-y-3 p-6">{DAYS.map((d) => <Skeleton key={d.dow} className="h-12 rounded-xl" />)}</div>
+              <div role="status" aria-label="Cargando horario semanal" className="divide-y divide-linen">
+                {DAYS.map((d) => (
+                  <div key={d.dow} className="grid gap-4 p-4 sm:grid-cols-[9rem_1fr]">
+                    <Skeleton className="h-6 w-32" />
+                    <div className="grid grid-cols-2 gap-4 sm:max-w-xs">
+                      <Skeleton className="h-12" /><Skeleton className="h-12" />
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : DAYS.map(({ dow, label }) => {
               const ranges = week[dow] ?? [];
               const enabled = ranges.length > 0;
               return (
-                <div key={dow} className="grid gap-4 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:px-6">
+                <div key={dow} className="grid min-w-0 gap-4 p-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:px-6">
                   <div className="flex items-center gap-3 sm:h-10">
                     <Switch checked={enabled} label={`Atender el ${label.toLowerCase()}`}
                       onChange={(on) => setDay(dow, () => (on ? [{ startTime: "09:00", endTime: "13:00" }] : []))} />
@@ -149,28 +159,31 @@ export function AvailabilityEditor() {
                         const error = rangeError(ranges, i);
                         return (
                           <div key={i} className="animate-fade">
-                            <div className="flex items-center gap-2">
-                              <Input type="time" step={1800} value={r.startTime} aria-label={`${label}, franja ${i + 1}, desde`} aria-invalid={error ? true : undefined}
-                                onChange={(e) => setDay(dow, (all) => all.map((x, j) => (j === i ? { ...x, startTime: e.target.value } : x)))} className="h-10 w-[7.5rem] px-3" />
-                              <span className="text-sm text-muted">a</span>
-                              <Input type="time" step={1800} value={r.endTime} aria-label={`${label}, franja ${i + 1}, hasta`} aria-invalid={error ? true : undefined}
-                                onChange={(e) => setDay(dow, (all) => all.map((x, j) => (j === i ? { ...x, endTime: e.target.value } : x)))} className="h-10 w-[7.5rem] px-3" />
-                              <Button variant="ghost" size="icon" aria-label={`Quitar franja ${i + 1} del ${label.toLowerCase()}`} onClick={() => setDay(dow, (all) => all.filter((_, j) => j !== i))}>
+                            <div className="flex flex-wrap items-end gap-2">
+                              <label className="grid min-w-[7.5rem] flex-1 gap-2 text-sm text-muted sm:max-w-36">Desde
+                                <Input type="time" step={1800} value={r.startTime} aria-label={`${label}, franja ${i + 1}, desde`} aria-invalid={error ? true : undefined} aria-describedby={error ? `range-error-${dow}-${i}` : undefined}
+                                  onChange={(e) => setDay(dow, (all) => all.map((x, j) => (j === i ? { ...x, startTime: e.target.value } : x)))} className="min-w-0 px-2" />
+                              </label>
+                              <label className="grid min-w-[7.5rem] flex-1 gap-2 text-sm text-muted sm:max-w-36">Hasta
+                                <Input type="time" step={1800} value={r.endTime} aria-label={`${label}, franja ${i + 1}, hasta`} aria-invalid={error ? true : undefined} aria-describedby={error ? `range-error-${dow}-${i}` : undefined}
+                                  onChange={(e) => setDay(dow, (all) => all.map((x, j) => (j === i ? { ...x, endTime: e.target.value } : x)))} className="min-w-0 px-2" />
+                              </label>
+                              <Button variant="ghost" size="icon" className="ml-auto min-[390px]:ml-0" data-tip="Quitar franja" aria-label={`Quitar franja ${i + 1} del ${label.toLowerCase()}`} onClick={() => setDay(dow, (all) => all.filter((_, j) => j !== i))}>
                                 <Trash2 className="size-4" />
                               </Button>
                             </div>
-                            {error && <p role="alert" className="mt-1 text-xs font-medium text-danger">{error}</p>}
+                            {error && <p id={`range-error-${dow}-${i}`} role="alert" className="mt-1 text-xs font-medium text-danger">{error}</p>}
                           </div>
                         );
                       })}
                       <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-                        <button type="button" className="inline-flex items-center gap-1.5 text-sm text-navy hover:underline"
+                        <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm text-navy hover:underline"
                           onClick={() => setDay(dow, (all) => [...all, { startTime: all.at(-1)?.endTime ?? "14:00", endTime: "18:00" }])}>
-                          <Plus className="size-3.5" aria-hidden />Añadir franja
+                          <Plus className="size-4" aria-hidden />Añadir franja
                         </button>
                         {dow >= 1 && dow <= 5 && (
-                          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink" onClick={() => copyToWeekdays(dow)}>
-                            <Copy className="size-3.5" aria-hidden />Copiar a lunes–viernes
+                          <button type="button" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-ink" onClick={() => copyToWeekdays(dow)}>
+                            <Copy className="size-4" aria-hidden />Copiar a lunes–viernes
                           </button>
                         )}
                       </div>
@@ -190,19 +203,25 @@ export function AvailabilityEditor() {
             </div>
           </CardHeader>
           <CardBody>
-            <form className="grid gap-2 sm:grid-cols-[11rem_1fr_auto]" onSubmit={(e) => { e.preventDefault(); addBlocked(); }}>
-              <Input type="date" min={today} value={newBlock.date} onChange={(e) => setNewBlock((b) => ({ ...b, date: e.target.value }))} aria-label="Fecha a bloquear" className="h-10" />
-              <Input value={newBlock.reason} maxLength={250} onChange={(e) => setNewBlock((b) => ({ ...b, reason: e.target.value }))} placeholder="Motivo (opcional)" aria-label="Motivo" className="h-10" />
-              <Button type="submit" size="sm" className="h-10" disabled={!newBlock.date || duplicateDate}>Bloquear</Button>
+            <form noValidate className="flex flex-wrap items-end gap-4" onSubmit={(e) => { e.preventDefault(); addBlocked(); }}>
+              <label className="grid min-w-40 flex-1 gap-2 text-sm">Fecha a bloquear
+                <Input type="date" aria-invalid={pastDate || duplicateDate} aria-describedby={pastDate || duplicateDate ? "blocked-hint" : undefined} min={today} value={newBlock.date} onChange={(e) => setNewBlock((b) => ({ ...b, date: e.target.value }))} className="min-w-0" />
+              </label>
+              <label className="grid min-w-40 flex-1 gap-2 text-sm">Motivo (opcional)
+                <Input value={newBlock.reason} maxLength={250} onChange={(e) => setNewBlock((b) => ({ ...b, reason: e.target.value }))} placeholder="Ej. Vacaciones" />
+              </label>
+              <Button type="submit" size="sm" className="min-h-12" disabled={!newBlock.date || pastDate || duplicateDate}>Bloquear</Button>
             </form>
-            {duplicateDate && <p className="mt-2 text-xs text-warning">Esa fecha ya está bloqueada.</p>}
+            {(pastDate || duplicateDate) && <p id="blocked-hint" role="alert" className="mt-2 text-sm text-danger">
+              {pastDate ? "Elige hoy o una fecha futura." : "Esa fecha ya está bloqueada."}
+            </p>}
 
             {!week ? <Skeleton className="mt-5 h-24 rounded-xl" /> : blocked.length ? (
               <ul className="mt-5 divide-y divide-linen rounded-xl border border-linen">
                 {blocked.map((b) => {
                   const past = b.date < today;
                   return (
-                    <li key={b.date} className={cn("flex items-center justify-between gap-3 px-4 py-3 animate-fade", past && "opacity-55")}>
+                    <li key={b.date} className={cn("flex items-center justify-between gap-3 px-4 py-3 animate-fade", past && "bg-surface-subtle")}>
                       <div className="flex min-w-0 items-center gap-3">
                         <CalendarOff className="size-4 shrink-0 text-aqua-700" aria-hidden />
                         <div className="min-w-0">
@@ -210,7 +229,7 @@ export function AvailabilityEditor() {
                           {b.reason && <p className="truncate text-xs text-muted">{b.reason}</p>}
                         </div>
                       </div>
-                      <Button variant="ghost" size="icon" aria-label={`Desbloquear ${formatDateLong(b.date)}`} onClick={() => setBlocked((all) => all.filter((x) => x.date !== b.date))}>
+                      <Button variant="ghost" size="icon" data-tip="Desbloquear fecha" aria-label={`Desbloquear ${formatDateLong(b.date)}`} onClick={() => setBlocked((all) => all.filter((x) => x.date !== b.date))}>
                         <Trash2 className="size-4" />
                       </Button>
                     </li>
@@ -222,18 +241,18 @@ export function AvailabilityEditor() {
             )}
           </CardBody>
         </Card>
-      </div>
+      </fieldset>
 
       {/* Barra de guardado */}
       <div className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t border-linen bg-paper/95 backdrop-blur-md transition-transform duration-300 ease-[var(--ease-out-soft)] lg:left-[16.5rem]",
+        "fixed inset-x-0 bottom-0 z-30 border-t border-linen bg-paper pb-[env(safe-area-inset-bottom)] shadow-lift transition-transform duration-300 ease-[var(--ease-out-soft)] lg:left-[16.5rem]",
         dirty || saveError ? "translate-y-0" : "translate-y-full",
       )} inert={!(dirty || saveError)}>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-8 sm:py-4 lg:px-10">
           <p className="text-sm" role="status">
             {saveError ? <span className="font-medium text-danger">{saveError}</span> : hasErrors ? <span className="font-medium text-danger">Corrige las franjas marcadas para guardar.</span> : "Tienes cambios sin guardar."}
           </p>
-          <div className="flex gap-2">
+          <div className="flex gap-2 max-sm:[&_button]:px-3 max-sm:[&_button]:text-sm">
             <Button variant="ghost" onClick={() => { if (saved) reset(saved); setSaveError(null); }} disabled={saving}>Descartar</Button>
             <Button onClick={() => void save()} loading={saving} disabled={hasErrors}>Guardar cambios</Button>
           </div>

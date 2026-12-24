@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { appointmentStatuses } from "../types";
+import { appointmentStatuses, modalities } from "../types";
 import { isCalendarDate } from "./utils";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -19,15 +19,21 @@ const patientSchema = z.object({
     }, "Ingresa un teléfono válido."),
 });
 
-export const bookingSchema = z.object({
+const appointmentFields = z.object({
   serviceId: identifier,
   patient: patientSchema,
   date: dateSchema,
   time: timeSchema,
+  modality: z.enum(modalities),
+  reminderConsent: z.boolean(),
   notes: z.string().trim().max(1000).optional(),
 });
 
-export const appointmentUpdateSchema = bookingSchema.partial()
+/** Sin casilla marcada no hay WhatsApp: el consentimiento nunca se presume. */
+export const bookingSchema = appointmentFields.extend({ reminderConsent: z.boolean().default(false) });
+
+// Se parte de los campos sin valor por defecto: un cambio de estado no debe tocar el consentimiento.
+export const appointmentUpdateSchema = appointmentFields.partial()
   .extend({ status: z.enum(appointmentStatuses).optional() })
   .refine((value) => Object.keys(value).length > 0, "Incluye al menos un cambio.");
 

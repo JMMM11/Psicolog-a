@@ -2,6 +2,7 @@ import { SectionHeading } from "../ui";
 import { testimonials } from "./content";
 
 export function Testimonials() {
+  if (!testimonials.length) return null;
   return (
     <section aria-labelledby="testimonios-title" className="relative overflow-hidden bg-navy py-24 text-white sm:py-32">
       <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -right-24 -top-24 size-[28rem] text-navy-600">

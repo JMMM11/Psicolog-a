@@ -7,24 +7,24 @@ type Variant = "primary" | "secondary" | "ghost" | "aqua" | "danger" | "link";
 type Size = "sm" | "md" | "lg" | "icon";
 
 const base =
-  "group/btn relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium " +
+  "group/btn relative inline-flex shrink-0 select-none items-center justify-center gap-2 rounded-xl text-center font-medium leading-tight " +
   "cursor-pointer transition-[background-color,color,box-shadow,transform,border-color,translate,scale] duration-250 ease-(--ease-out-soft) " +
-  "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
+  "active:scale-[0.98] disabled:shadow-none disabled:translate-y-0 disabled:scale-100 disabled:cursor-not-allowed disabled:bg-linen disabled:text-muted aria-disabled:pointer-events-none aria-disabled:bg-linen aria-disabled:text-muted";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-navy text-white shadow-action hover:bg-navy-600 hover:shadow-action-hover motion-safe:hover:-translate-y-0.5 active:translate-y-0",
+  primary: "bg-action text-white shadow-action hover:bg-action-hover active:bg-action-active hover:shadow-action-hover disabled:hover:shadow-none motion-safe:hover:-translate-y-0.5 active:translate-y-0",
   secondary: "border border-navy-900/10 bg-white/70 text-ink shadow-sm hover:border-navy-200 hover:bg-white hover:shadow-md motion-safe:hover:-translate-y-0.5 active:translate-y-0",
   ghost: "text-ink hover:bg-sand",
-  aqua: "bg-aqua-100 text-aqua-700 hover:bg-aqua-200",
-  danger: "bg-danger text-white hover:bg-[#962f26]",
+  aqua: "bg-aqua-100 text-aqua-800 hover:bg-aqua-200",
+  danger: "bg-danger text-white hover:bg-danger-strong",
   link: "rounded-md px-0 text-navy underline decoration-navy-200 underline-offset-4 hover:decoration-navy",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-[0.95rem]",
-  lg: "h-13 px-7 text-base",
-  icon: "size-10",
+  sm: "min-h-11 px-4 py-2 text-sm",
+  md: "min-h-11 px-5 py-2 text-[0.95rem]",
+  lg: "min-h-13 px-7 py-3 text-base",
+  icon: "size-11 rounded-lg",
 };
 
 interface CommonProps {
@@ -50,7 +50,7 @@ export function Button({ variant, size, loading, className, children, disabled, 
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading && <Spinner className="size-4" />}
+      {loading && <Spinner className="size-4" label="Procesando" />}
       {children}
     </button>
   );

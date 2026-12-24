@@ -1,20 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
-import { Logo, buttonClasses, cn } from "../ui";
-import { NavBar, useActiveUrl, type NavItem } from "../ui/tubelight-navbar";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { BookOpen, HeartHandshake, House, MapPin, MessageCircle, MessageCircleQuestion, UserRound } from "lucide-react";
+import { RadialRevealButton } from "../ui/radial-reveal-button";
+import { Logo, LogoMark, cn } from "../ui";
+import { LiquidTabBar } from "../ui/liquid-tab-bar";
+import { NavBar, navTransition, useActiveUrl, type NavItem } from "../ui/tubelight-navbar";
 import { whatsappLink } from "../site-config";
 
 const items = [
   { name: "Inicio", url: "/" },
   { name: "Servicios", url: "/servicios" },
   { name: "Sobre mí", url: "/sobre-mi" },
+  { name: "Recursos", url: "/recursos" },
   { name: "Preguntas", url: "/preguntas" },
   { name: "Contacto", url: "/contacto" },
 ] satisfies NavItem[];
+
+const icons: Record<string, ReactNode> = {
+  "/": <House />,
+  "/servicios": <HeartHandshake />,
+  "/sobre-mi": <UserRound />,
+  "/recursos": <BookOpen />,
+  "/preguntas": <MessageCircleQuestion />,
+  "/contacto": <MapPin />,
+};
+
+const tabItems = items.map(({ name, url }) => ({ label: name, href: url, icon: icons[url] }));
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -37,15 +51,68 @@ export function SiteHeader() {
     }
   }
 
-  return <PublicHeader key={pathname} onBooking={pathname === "/reservar"} onNavigate={navigateFromHeader} />;
+  return (
+    <>
+      <PublicHeader onBooking={pathname === "/reservar"} onNavigate={navigateFromHeader} />
+      {/* Vive en el layout: persiste entre páginas para que la burbuja viaje de una a otra. */}
+      <MobileTabBar onNavigate={navigateFromHeader} />
+    </>
+  );
+}
+
+/** Único nav del teléfono y la tableta: barra inferior líquida. En escritorio manda el nav superior. */
+function MobileTabBar({ onNavigate }: { onNavigate: (url: string) => void }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const activeUrl = useActiveUrl(items);
+  const activeIndex = items.findIndex(({ url }) => url === activeUrl);
+  // La burbuja sale al tocar, sin esperar a que cargue la página nueva.
+  const [pending, setPending] = useState<{ index: number; from: string | null } | null>(null);
+  const current = pending && pending.from === pathname ? pending.index : activeIndex;
+  const [typing, setTyping] = useState(false);
+
+  // Con el teclado abierto el nav se aparta para no tapar el campo.
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      el instanceof HTMLElement && el.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, [contenteditable=true]");
+    const onIn = (e: FocusEvent) => setTyping(isField(e.target));
+    const onOut = () => setTyping(false);
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
+  }, []);
+
+  return (
+    <div
+      data-tabbar
+      className={cn(
+        "fixed inset-x-0 z-40 flex justify-center px-3 transition-[translate] duration-300 ease-out motion-reduce:transition-none lg:hidden",
+        typing && "translate-y-[calc(100%+2rem)]",
+      )}
+      style={{ bottom: "calc(env(safe-area-inset-bottom) + 0.625rem)", viewTransitionName: "tab-bar" }}
+    >
+      <LiquidTabBar
+        items={tabItems}
+        current={current}
+        className="max-w-[30rem]"
+        onSelect={(index, via) => {
+          const url = items[index]?.url;
+          if (!url) return;
+          setPending({ index, from: pathname });
+          onNavigate(url);
+          if (via === "drag") router.push(url, { scroll: false, ...navTransition(items, activeUrl, url) });
+        }}
+      />
+    </div>
+  );
 }
 
 function PublicHeader({ onBooking, onNavigate }: { onBooking: boolean; onNavigate: (url: string) => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [open, setOpen] = useState(false);
-  const menuId = useId();
-  const activeUrl = useActiveUrl(items);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -69,17 +136,7 @@ function PublicHeader({ onBooking, onNavigate }: { onBooking: boolean; onNavigat
     };
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  function navigateFromMenu(url: string) {
-    setOpen(false);
-    onNavigate(url);
-  }
+  const navigateFromMenu = onNavigate;
 
   return (
     <>
@@ -88,15 +145,18 @@ function PublicHeader({ onBooking, onNavigate }: { onBooking: boolean; onNavigat
       </a>
       <header
         onFocusCapture={() => setHidden(false)}
+        style={{ viewTransitionName: "site-header" }}
         className={cn(
-          "fixed inset-x-2 top-2 z-50 mx-auto max-w-[1200px] rounded-xl transition-[translate,box-shadow,background-color] duration-300 ease-out motion-reduce:transition-none md:inset-x-4",
-          (scrolled || open) && "bg-paper/95 shadow-lift ring-1 ring-navy-900/5 backdrop-blur-md",
-          hidden && !open && "-translate-y-[calc(100%+1rem)]",
+          "site-navigation absolute inset-x-2 top-2 lg:fixed z-50 mx-auto max-w-[1200px] rounded-xl transition-[translate,box-shadow,background-color] duration-300 ease-out motion-reduce:transition-none md:inset-x-4",
+          scrolled && "lg:bg-paper/95 lg:shadow-lift lg:ring-1 lg:ring-navy-900/5 lg:backdrop-blur-md",
+          hidden && "lg:-translate-y-[calc(100%+1rem)]",
         )}
       >
-        <div className="flex h-[4.5rem] items-center justify-between gap-2 px-2 md:px-4 xl:px-8">
+        <div className="flex h-14 items-center justify-between gap-2 px-2 md:px-4 lg:h-[4.5rem] xl:px-8">
           <Link href="/" scroll={false} onNavigate={() => navigateFromMenu("/")} aria-label="Inicio, Andrea Valdés" className="flex shrink-0 rounded-xl">
-            <Logo />
+            {/* En el teléfono solo la marca: el nombre completo no cabe junto al botón. */}
+            <LogoMark className="sm:hidden" />
+            <Logo className="max-sm:hidden" />
           </Link>
 
           <NavBar items={items} className="hidden lg:block" onNavigate={onNavigate} />
@@ -106,64 +166,23 @@ function PublicHeader({ onBooking, onNavigate }: { onBooking: boolean; onNavigat
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Escribir por WhatsApp"
+              aria-label="Escribir por WhatsApp, abre otra pestaña"
+              data-tip="WhatsApp ↗"
               className="hidden size-11 place-items-center rounded-full text-navy-700 transition-colors duration-200 hover:bg-navy-50 xl:grid"
             >
               <MessageCircle className="size-5" aria-hidden />
             </a>
-            <Link
+            <RadialRevealButton
+              label="Agendar cita" arrow="up-right" tone="outline"
               href="/reservar"
+              className="max-sm:gap-1.5 max-sm:px-3.5 max-sm:text-sm"
               scroll={false}
               onNavigate={() => navigateFromMenu("/reservar")}
               aria-current={onBooking ? "page" : undefined}
-              className={buttonClasses({ variant: "secondary", className: "hidden border-navy/45 bg-transparent text-navy-700 hover:border-navy hover:bg-navy hover:text-white sm:inline-flex" })}
-            >
-              Agendar cita <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={menuId}
-              aria-label={open ? "Cerrar menú" : "Abrir menú"}
-              onClick={() => setOpen((v) => !v)}
-              className="relative grid size-11 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-sand lg:hidden"
-            >
-              <Menu aria-hidden className={cn("absolute size-5 transition-[opacity,scale] duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)]", open ? "scale-25 opacity-0" : "opacity-100")} />
-              <X aria-hidden className={cn("absolute size-5 transition-[opacity,scale] duration-200 [transition-timing-function:cubic-bezier(0.2,0,0,1)]", open ? "opacity-100" : "scale-25 opacity-0")} />
-            </button>
+            />
           </div>
         </div>
 
-        <nav id={menuId} aria-label="Principal" hidden={!open} className="max-h-[calc(100dvh-6rem)] overflow-auto overscroll-contain border-t border-linen px-2 py-2 sm:px-4 lg:hidden">
-          <ul className="grid gap-1">
-            {items.map(({ name, url }) => {
-              const active = activeUrl === url;
-              return (
-                <li key={url}>
-                  <Link
-                    href={url}
-                    scroll={false}
-                    onNavigate={() => navigateFromMenu(url)}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors duration-200",
-                      active ? "bg-navy-50 text-navy-700" : "text-ink hover:bg-sand",
-                    )}
-                  >
-                    {name}
-                    {active && <span className="text-sm font-normal text-navy">Estás aquí</span>}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <Link href="/reservar" scroll={false} onNavigate={() => navigateFromMenu("/reservar")} className={buttonClasses({ className: "w-full" })}>Agendar cita</Link>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "secondary", className: "w-full" })}>
-              <MessageCircle className="size-4" aria-hidden /> WhatsApp
-            </a>
-          </div>
-        </nav>
       </header>
     </>
   );

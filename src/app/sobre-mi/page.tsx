@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Sobre mí: formación y enfoque terapéutico",
   description: "Psicóloga clínica en Ciudad de Panamá. Terapia cognitivo-conductual integrativa, ACT y mindfulness, con más de 8 años de experiencia en consulta.",
   alternates: { canonical: "/sobre-mi" },
-  openGraph: { url: "/sobre-mi", title: "Sobre mí | Andrea Valdés, psicóloga" },
+  openGraph: { url: "/sobre-mi", images: ["/opengraph-image"], title: "Sobre mí | Andrea Valdés, psicóloga" },
 };
 
 export default function SobreMiPage() {

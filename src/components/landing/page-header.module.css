@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  padding-block: 7rem 3.5rem;
+  padding-block: 5rem 3.5rem;
   border-bottom: 1px solid rgb(14 34 87 / 8%);
 }
 .header[data-visual] { padding-bottom: 0; }
@@ -24,14 +24,17 @@
   position: relative;
   display: grid;
   gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .copy { padding-bottom: 0.5rem; }
 
 .title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
   margin-top: 1.5rem;
   font-weight: 400;
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-size: clamp(2rem, 9vw, 2.75rem);
   line-height: 1.05;
   letter-spacing: -0.04em;
   color: var(--color-navy-900);
@@ -80,22 +83,67 @@
   border-radius: 999px 999px 1.5rem 1.5rem;
 }
 
-/* Sobre mí: retrato con marco inclinado detrás */
-.portrait .media { aspect-ratio: 4 / 5; border-radius: 1.5rem; rotate: 2deg; }
+/* Sobre mí: el retrato es el protagonista; mismo arco, mancha y aro que el hero */
+.portrait { max-width: 25rem; }
+.portrait .media { aspect-ratio: 4 / 5; border-radius: 50% 50% 26% 3% / 45% 45% 23% 3%; background: var(--color-aqua-100); }
 .portrait::after {
   content: "";
   position: absolute;
-  inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+  inset: -2% -4% 3% 3%;
   z-index: -1;
-  border-radius: 1.5rem;
-  background: var(--color-navy-100);
-  rotate: -4deg;
+  border: 1px solid var(--color-navy-600);
+  opacity: .5;
+  border-radius: 50% 50% 26% 3% / 45% 45% 23% 3%;
+  rotate: 4deg;
 }
 
-/* Preguntas: grabado abierto, sin caja, fundido con el fondo */
-.engraving { width: min(100%, 30rem); margin-bottom: -1rem; }
-.engraving .media { aspect-ratio: 1000 / 694; box-shadow: none; mix-blend-mode: multiply; mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 55%, transparent 100%); }
-.engraving::before { display: none; }
+/* Mancha de color detrás de la imagen (servicios y sobre mí) */
+.arch::before, .portrait::before {
+  inset: 12% -16% -4% -8%;
+  border-radius: 62% 38% 47% 53% / 63% 41% 59% 37%;
+  background: linear-gradient(135deg, var(--color-aqua-100), var(--color-navy-100) 70%, var(--color-navy-200));
+  filter: none;
+  rotate: -12deg;
+}
+
+/* Trazos de tinta, rama y sello: los del hero, en primer plano */
+.rays {
+  position: absolute;
+  z-index: 2;
+  width: 16%;
+  right: -2%;
+  top: -3%;
+  color: var(--color-coral);
+  rotate: 3deg;
+}
+.branch {
+  position: absolute;
+  z-index: 2;
+  width: 38%;
+  aspect-ratio: 3 / 5;
+  right: -20%;
+  bottom: 0;
+  background: url("/images/rama.svg") no-repeat center / contain;
+  rotate: -4deg;
+  filter: drop-shadow(0 6px 6px rgb(14 34 87 / 10%));
+}
+.seal {
+  position: absolute;
+  z-index: 2;
+  width: 28%;
+  left: -14%;
+  bottom: 18%;
+  rotate: -11deg;
+  border-radius: 50%;
+  color: var(--color-navy-700);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-md);
+}
+
+/* Preguntas: globos de conversación sin caja */
+.questions { width: min(100%, 28rem); margin-bottom: -1.5rem; }
+.questions .media { aspect-ratio: 4 / 3; overflow: visible; box-shadow: none; filter: drop-shadow(0 18px 28px rgb(14 34 87 / 12%)); }
+
 
 /* Contacto: ventana circular a la ciudad, con su chincheta */
 .window .media { aspect-ratio: 1; border-radius: 50%; }
@@ -128,16 +176,22 @@
 @media (max-width: 47.99rem) {
   /* móvil: la imagen baja junto al texto, más pequeña y sin cruzar el contenido */
   .visual { width: 62%; margin-bottom: -1.5rem; }
-  .engraving { width: 100%; }
+  .questions { width: 90%; }
+  .seal { left: -6%; }
+  .branch { right: -10%; }
   .pin { left: -0.5rem; font-size: 0.85rem; }
 }
 
 @media (min-width: 64rem) {
   .header { padding-top: 8.5rem; }
+  .title { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+  .header:not([data-visual]) .copy { grid-column: 1; padding-bottom: 0; }
+  .header:not([data-visual]) .title { max-width: 24ch; font-size: clamp(2.75rem, 5vw, 3.5rem); }
   .header[data-visual] .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
   .copy { grid-column: span 7; padding-bottom: 4.5rem; }
   .visual { grid-column: 8 / span 5; width: 100%; max-width: 24rem; margin-bottom: -4rem; }
-  .engraving { grid-column: 8 / span 5; max-width: none; margin-bottom: -1.5rem; }
+  .questions { grid-column: 8 / span 5; max-width: none; margin-bottom: -2rem; }
+  .portrait { max-width: 25rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

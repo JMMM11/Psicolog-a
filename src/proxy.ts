@@ -6,6 +6,7 @@ export function proxy(request: NextRequest) {
   const method = request.method;
   const readOnly = method === "GET" || method === "HEAD";
   if (path === "/api/appointments" && method === "POST") return NextResponse.next();
+  if (path === "/api/contact" && method === "POST") return NextResponse.next();
   if (readOnly && path === "/api/services") return NextResponse.next();
   if (readOnly && path === "/api/availability"
     && (request.nextUrl.searchParams.get("calendar") === "1"
@@ -25,5 +26,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/appointments/:path*", "/api/services", "/api/availability"],
+  // /api/cron se protege con CRON_SECRET en su propia ruta.
+  matcher: ["/admin/:path*", "/api/appointments/:path*", "/api/services", "/api/availability", "/api/contact", "/api/admin/:path*"],
 };

@@ -1,4 +1,7 @@
 import Image from "next/image";
+import detail from "../../../public/images/detalle-consulta.webp";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { credentials } from "./content";
 import { site } from "../site-config";
 
@@ -8,7 +11,7 @@ export function About() {
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-20">
         <div data-landing-reveal>
           <h2 id="sobre-mi-title" className="landing-title font-normal text-navy-900">
-            Hola, soy <em className="text-navy">Andrea.</em>
+            Hola, soy <em className="text-navy">{site.name.split(" ")[0]}.</em>
           </h2>
           <div className="landing-copy mt-6 space-y-6 text-muted">
             <p>
@@ -28,7 +31,7 @@ export function About() {
         <div data-landing-reveal>
           <div className="relative mx-auto w-[92%]">
             <Image
-              src="/images/detalle-consulta.webp"
+              src={detail} placeholder="blur"
               alt=""
               width={940}
               height={705}
@@ -46,6 +49,17 @@ export function About() {
             ))}
           </dl>
           <p className="mt-4 px-2 text-sm text-muted">{site.license}</p>
+        </div>
+      </div>
+      <div className="container-page mt-16">
+        <div data-landing-reveal className="grid gap-8 border-t border-linen pt-12 lg:grid-cols-[0.75fr_1fr] lg:gap-16">
+          <h2 className="landing-title text-navy-900">Mi forma de <em className="text-navy">trabajar</em></h2>
+          <div className="landing-copy space-y-4 text-muted">
+            <p>Mi enfoque es cognitivo-conductual. Si, por ejemplo, te cuesta decir que no en el trabajo, podemos revisar la última vez que aceptaste una tarea cuando ya tenías demasiado que hacer.</p>
+            <p>¿Qué temías que pasara si decías que no? ¿Qué notaste en el cuerpo? También podemos practicar cómo responder y revisar en la siguiente sesión qué te resultó útil.</p>
+            <p>Cuando tiene sentido para ti, incorporo ejercicios de atención plena y de terapia de aceptación y compromiso para explorar qué te importa y qué decisiones quieres tomar.</p>
+            <Link className="row-link border-y border-linen" href="/recursos/primera-sesion">Guía para tu primera sesión <ArrowUpRight aria-hidden /></Link>
+          </div>
         </div>
       </div>
     </section>

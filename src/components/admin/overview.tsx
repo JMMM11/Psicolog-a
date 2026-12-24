@@ -7,7 +7,7 @@ import type { Appointment } from "@/types";
 import { Badge, Button, ButtonLink, Card, CardBody, CardHeader, CardTitle, EmptyState, Skeleton, cn } from "../ui";
 import {
   addDays, addMinutes, formatCurrency, formatDateLong, formatDateShort, formatTime,
-  getClinicDate, parseNotes, relativeDay, startOfWeek, statusMeta,
+  getClinicDate, relativeDay, startOfWeek, statusMeta,
 } from "../lib/format";
 import { site } from "../site-config";
 import { useAdminData } from "./admin-data";
@@ -20,7 +20,7 @@ function greeting(): string {
 }
 
 export function Overview() {
-  const { appointments, serviceById, updateStatus } = useAdminData();
+  const { appointments, serviceById, updateStatus, error } = useAdminData();
   const today = getClinicDate();
   const weekStart = startOfWeek(today);
   const weekEnd = addDays(weekStart, 6);
@@ -37,6 +37,8 @@ export function Overview() {
     const next = active.find((a) => a.date > today && a.status !== "completed");
     return { todays, pending, week, revenue, upcoming, patients, next };
   }, [appointments, serviceById, today, weekStart, weekEnd]);
+
+  if (error && !appointments) return <><AdminPageHeader title="Resumen" /><LoadError /></>;
 
   return (
     <>
@@ -130,23 +132,23 @@ export function Overview() {
 
 function Kpi({ icon: Icon, label, value, note, highlight }: { icon: typeof Users; label: string; value: ReactNode | undefined; note: ReactNode | null; highlight?: boolean }) {
   return (
-    <Card className={cn("p-5 transition-shadow hover:shadow-lift", highlight && "border-[#f1dfb6] bg-[#fffaf0]")}>
+    <Card className={cn("min-w-0 p-5", highlight && "border-warning-border bg-warning-surface")}>
       <div className="flex items-center gap-2 text-sm text-muted">
         <Icon className={cn("size-4", highlight ? "text-warning" : "text-navy")} aria-hidden />{label}
       </div>
       {value === undefined ? <Skeleton className="mt-4 h-9 w-24" /> : (
         <p className="mt-3 font-display text-[2.2rem] font-light leading-none tabular-nums animate-fade">{value}</p>
       )}
-      {note === null ? <Skeleton className="mt-3 h-3 w-36" /> : <p className="mt-2.5 text-xs text-muted">{note}</p>}
+      {note === null ? <Skeleton className="mt-3 h-3 w-3/4" /> : <p className="mt-2.5 text-xs text-muted">{note}</p>}
     </Card>
   );
 }
 
 function TimelineRow({ appointment: a }: { appointment: Appointment }) {
   const { serviceById } = useAdminData();
-  const { modality } = parseNotes(a.notes);
+  const { modality } = a;
   return (
-    <li className="relative grid grid-cols-[3rem_1fr] items-start gap-6">
+    <li className="relative grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-6">
       <span className="pt-3 text-right text-sm font-medium tabular-nums text-ink">{a.time}</span>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-linen bg-paper p-4">
         <span aria-hidden className="absolute left-[3.15rem] top-4 size-2.5 rounded-full bg-navy ring-4 ring-white" />
@@ -154,7 +156,7 @@ function TimelineRow({ appointment: a }: { appointment: Appointment }) {
           <p className="font-medium">{a.patient.name}</p>
           <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
             {serviceById(a.serviceId)?.name}, hasta {addMinutes(a.time, a.durationMinutes)}
-            {modality === "online" && <Video className="size-3.5" aria-label="En línea" />}
+            {modality === "online" && <Video className="size-4" aria-label="En línea" />}
           </p>
         </div>
         <StatusSelect appointment={a} />
@@ -173,7 +175,7 @@ function UpcomingByDay({ appointments, today }: { appointments: Appointment[]; t
           <p className="text-sm font-semibold first-letter:uppercase">{relativeDay(date, today) ?? formatDateLong(date)}</p>
           <ul className="mt-2 divide-y divide-linen">
             {items.map((a) => (
-              <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                 <span className="w-12 shrink-0 font-medium tabular-nums">{a.time}</span>
                 <span className="min-w-0 flex-1 truncate">{a.patient.name}<span className="text-muted">, {serviceById(a.serviceId)?.name}</span></span>
                 <Badge tone={statusMeta[a.status].tone}>{statusMeta[a.status].label}</Badge>

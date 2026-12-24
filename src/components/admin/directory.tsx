@@ -6,6 +6,7 @@ import type { Appointment, ContactMessage } from "@/types";
 import { Alert, Badge, Button, Card, EmptyState, Input, Skeleton, SkeletonRows, cn } from "../ui";
 import { api, errorMessage } from "../lib/api";
 import { formatCurrency, formatDateLong, formatDateShort, formatTime, getClinicDate, initials, statusMeta } from "../lib/format";
+import { navigateChoices } from "../ui/choice-navigation";
 import { useAdminData } from "./admin-data";
 import { AdminPageHeader } from "./admin-shell";
 import { LoadError } from "./shared";
@@ -58,15 +59,15 @@ export function Directory() {
     <>
       <AdminPageHeader title="Pacientes y mensajes" description="Historial de citas por persona y mensajes recibidos desde el formulario de contacto." />
       <LoadError />
-      <div role="tablist" aria-label="Directorio" className="mb-6 inline-flex rounded-full bg-sand p-1">
+      <div role="tablist" onKeyDown={navigateChoices} aria-label="Directorio" className="mb-6 inline-flex rounded-xl bg-linen p-1">
         {([["patients", "Pacientes"], ["messages", "Mensajes"]] as const).map(([value, label]) => (
-          <button key={value} role="tab" type="button" id={`tab-${value}`} aria-selected={tab === value} aria-controls={`panel-${value}`} onClick={() => setTab(value)}
-            className={cn("rounded-full px-5 py-2 text-sm font-medium transition-[background-color,color,box-shadow]", tab === value ? "bg-white text-ink shadow-soft" : "text-muted hover:text-ink")}>
+          <button key={value} role="tab" type="button" id={`tab-${value}`} aria-selected={tab === value} tabIndex={tab === value ? 0 : -1} aria-controls="directory-panel" onClick={() => setTab(value)}
+            className={cn("min-h-11 rounded-lg px-5 py-2 text-sm font-medium transition-[background-color,color,box-shadow]", tab === value ? "bg-white text-ink shadow-soft" : "text-muted hover:text-ink")}>
             {label}
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} key={tab} className="animate-fade">
+      <div role="tabpanel" id="directory-panel" tabIndex={0} aria-labelledby={`tab-${tab}`} key={tab} className="animate-fade">
         {tab === "patients" ? <Patients /> : <Messages />}
       </div>
     </>
@@ -74,7 +75,7 @@ export function Directory() {
 }
 
 function Patients() {
-  const { appointments, serviceById } = useAdminData();
+  const { appointments, serviceById, error } = useAdminData();
   const today = getClinicDate();
   const [query, setQuery] = useState("");
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -90,16 +91,18 @@ function Patients() {
 
   const selected = directory?.find((p) => p.key === selectedKey) ?? null;
 
+  if (error && !filtered) return null;
   if (!filtered) return <SkeletonRows rows={5} />;
   if (!directory?.length) return <Card><EmptyState art="inbox" title="Todavía no hay pacientes" description="Cuando alguien reserve una cita aparecerá aquí con su historial." /></Card>;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
       <Card className={cn("overflow-hidden", selected && "hidden lg:block")}>
-        <div className="border-b border-linen p-3">
+        <div className="border-b border-linen p-4">
+          <label htmlFor="directory-search" className="mb-2 block text-sm font-medium">Buscar paciente</label>
           <div className="relative">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nombre o contacto" aria-label="Buscar paciente" className="h-10 pl-10" />
+            <Input id="directory-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Nombre, correo o teléfono" className="pl-10" />
           </div>
         </div>
         {filtered.length ? (
@@ -145,9 +148,9 @@ function PatientDetail({ patient: p, onBack }: { patient: PatientSummary; onBack
           </div>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
-          <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-linen bg-white px-4 py-2 text-sm hover:border-navy-200"><MessageCircle className="size-4 text-navy" aria-hidden />WhatsApp</a>
-          <a href={`tel:${p.phone}`} className="inline-flex items-center gap-2 rounded-full border border-linen bg-white px-4 py-2 text-sm hover:border-navy-200"><Phone className="size-4 text-navy" aria-hidden />{p.phone}</a>
-          <a href={`mailto:${p.email}`} className="inline-flex items-center gap-2 rounded-full border border-linen bg-white px-4 py-2 text-sm hover:border-navy-200"><Mail className="size-4 text-navy" aria-hidden />Correo</a>
+          <a href={`https://wa.me/${digits}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-linen bg-white px-4 py-2 text-sm [overflow-wrap:anywhere] hover:border-navy-200"><MessageCircle className="size-4 text-navy" aria-hidden />WhatsApp</a>
+          <a href={`tel:${p.phone}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-linen bg-white px-4 py-2 text-sm [overflow-wrap:anywhere] hover:border-navy-200"><Phone className="size-4 text-navy" aria-hidden />{p.phone}</a>
+          <a href={`mailto:${p.email}`} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-linen bg-white px-4 py-2 text-sm [overflow-wrap:anywhere] hover:border-navy-200"><Mail className="size-4 text-navy" aria-hidden />Correo</a>
         </div>
       </div>
       <dl className="grid grid-cols-2 divide-x divide-y divide-linen border-b border-linen sm:grid-cols-4 sm:divide-y-0">
@@ -203,7 +206,7 @@ function Messages() {
     return (
       <Card>
         <EmptyState art="inbox" title="La bandeja aún no está conectada"
-          description="Los mensajes del formulario de contacto ya se guardan, pero falta el endpoint para listarlos aquí. En cuanto esté disponible aparecerán automáticamente." />
+          description="Los mensajes se guardan al enviar el formulario de contacto. La consulta desde el panel aún no está disponible." />
       </Card>
     );
   }

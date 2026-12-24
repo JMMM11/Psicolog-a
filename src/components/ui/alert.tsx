@@ -1,11 +1,12 @@
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "./cn";
 
 const tones = {
   info: "border-navy-100 bg-navy-50 text-navy-700",
-  warning: "border-[#f1dfb6] bg-[#fbf1dc] text-[#6f4c0d]",
-  error: "border-[#f0cdc9] bg-[#f9e7e5] text-[#8a2a21]",
-  success: "border-[#cfe6d8] bg-[#e8f3ec] text-[#1f5a3d]",
+  warning: "border-warning-border bg-warning-surface text-warning",
+  error: "border-danger-border bg-danger-surface text-danger",
+  success: "border-success-border bg-success-surface text-success",
 };
 
 export function Alert({ tone = "info", title, children, action, className }: {
@@ -15,11 +16,13 @@ export function Alert({ tone = "info", title, children, action, className }: {
   action?: ReactNode;
   className?: string;
 }) {
+  const Icon = { info: Info, warning: TriangleAlert, error: CircleAlert, success: CircleCheck }[tone];
   return (
     <div role={tone === "error" ? "alert" : "status"} className={cn("flex flex-wrap items-start gap-3 rounded-xl border px-4 py-3 text-sm animate-fade", tones[tone], className)}>
-      <div className="min-w-0 flex-1">
+      <Icon className="size-5" aria-hidden />
+      <div className="min-w-0 flex-[1_1_10rem]">
         {title && <p className="font-semibold">{title}</p>}
-        {children && <div className={cn("leading-relaxed", title && "mt-0.5 opacity-90")}>{children}</div>}
+        {children && <div className={cn("leading-relaxed", title && "mt-1")}>{children}</div>}
       </div>
       {action}
     </div>

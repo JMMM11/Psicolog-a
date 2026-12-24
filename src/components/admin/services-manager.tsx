@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Clock, Pencil, Plus } from "lucide-react";
 import type { Service } from "@/types";
-import { Alert, Badge, Button, Card, Dialog, EmptyState, Field, Input, SkeletonRows, Switch, Textarea, cn, useToast } from "../ui";
+import { Alert, Badge, Button, Card, Dialog, EmptyState, Field, Input, Skeleton, Switch, Textarea, cn, useToast } from "../ui";
 import { api, errorMessage } from "../lib/api";
 import { formatCurrency } from "../lib/format";
 import { useAdminData } from "./admin-data";
@@ -15,16 +15,16 @@ import { LoadError } from "./shared";
 
 /** Mismas reglas que `serviceSchema` (src/lib/validators.ts), con mensajes en español. */
 const schema = z.object({
-  name: z.string().trim().min(2, "Escribe un nombre.").max(120),
-  description: z.string().trim().min(10, "Describe el servicio en una o dos frases.").max(1000),
+  name: z.string().trim().min(2, "Escribe un nombre.").max(120, "Usa como máximo 120 caracteres."),
+  description: z.string().trim().min(10, "Describe el servicio en una o dos frases.").max(1000, "Usa como máximo 1000 caracteres."),
   durationMinutes: z.number({ error: "Indica la duración en minutos." }).int("Usa minutos enteros.").min(15, "Mínimo 15 minutos.").max(720, "Máximo 720 minutos."),
-  price: z.number({ error: "Indica el precio." }).min(0, "El precio no puede ser negativo.").max(10000),
+  price: z.number({ error: "Indica el precio." }).min(0, "El precio no puede ser negativo.").max(10000, "El máximo es de 10 000 USD."),
   active: z.boolean(),
 });
 type Values = z.infer<typeof schema>;
 
 export function ServicesManager() {
-  const { services, appointments } = useAdminData();
+  const { services, appointments, error } = useAdminData();
   const [editing, setEditing] = useState<Service | "new" | null>(null);
 
   const bookings = (id: string) => appointments?.filter((a) => a.serviceId === id && a.status !== "cancelled").length ?? 0;
@@ -38,7 +38,7 @@ export function ServicesManager() {
       />
       <LoadError />
 
-      {!services ? <SkeletonRows rows={3} /> : !services.length ? (
+      {error && !services ? null : !services ? <ServiceCardsSkeleton /> : !services.length ? (
         <Card><EmptyState title="Aún no hay servicios" description="Crea el primero para que los pacientes puedan reservar." action={<Button onClick={() => setEditing("new")}>Crear servicio</Button>} /></Card>
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
@@ -48,6 +48,22 @@ export function ServicesManager() {
 
       <ServiceDialog editing={editing} onClose={() => setEditing(null)} />
     </>
+  );
+}
+
+function ServiceCardsSkeleton() {
+  return (
+    <div role="status" aria-label="Cargando servicios" className="grid gap-4 md:grid-cols-2">
+      {[0, 1, 2].map((item) => (
+        <Card key={item} className="space-y-4 p-6">
+          <div className="flex justify-between"><Skeleton className="h-6 w-2/3" /><Skeleton className="h-6 w-14" /></div>
+          <Skeleton /><Skeleton className="w-3/4" />
+          <div className="flex items-center justify-between border-t border-linen pt-4">
+            <Skeleton className="w-1/3" /><Skeleton className="h-11 w-1/3" />
+          </div>
+        </Card>
+      ))}
+    </div>
   );
 }
 
@@ -72,8 +88,8 @@ function ServiceCard({ service, bookings, onEdit }: { service: Service; bookings
 
   return (
     <li>
-      <Card className={cn("flex h-full flex-col p-6 transition-[opacity,box-shadow] hover:shadow-lift", !service.active && "bg-sand/40 shadow-none")}>
-        <div className="flex items-start justify-between gap-4">
+      <Card className={cn("flex h-full flex-col p-4 [overflow-wrap:anywhere] sm:p-6 transition-[opacity,box-shadow] hover:shadow-lift", !service.active && "bg-sand/40 shadow-none")}>
+        <div className="flex flex-wrap items-start justify-between gap-4 min-[420px]:flex-nowrap">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-xl">{service.name}</h2>
@@ -94,7 +110,7 @@ function ServiceCard({ service, bookings, onEdit }: { service: Service; bookings
               <Switch checked={service.active} onChange={(v) => void toggle(v)} disabled={busy} label={`${service.active ? "Pausar" : "Activar"} ${service.name}`} />
               <span className="text-muted">{service.active ? "Visible" : "Oculto"}</span>
             </label>
-            <Button variant="secondary" size="sm" onClick={onEdit}><Pencil className="size-3.5" aria-hidden />Editar</Button>
+            <Button variant="secondary" size="sm" onClick={onEdit}><Pencil className="size-4" aria-hidden />Editar</Button>
           </div>
         </div>
       </Card>
@@ -107,7 +123,7 @@ function ServiceDialog({ editing, onClose }: { editing: Service | "new" | null; 
   const toast = useToast();
   const [error, setError] = useState<string | null>(null);
   const isNew = editing === "new";
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting, isDirty } } = useForm<Values>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, reset, formState: { touchedFields, errors, isSubmitting, isDirty } } = useForm<Values>({ resolver: zodResolver(schema), mode: "onTouched" });
 
   useEffect(() => {
     if (!editing) return;
@@ -142,26 +158,28 @@ function ServiceDialog({ editing, onClose }: { editing: Service | "new" | null; 
         </>
       }
     >
-      <form id="service-form" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-        <Field label="Nombre" error={errors.name?.message}>
-          {(p) => <Input {...p} {...register("name")} placeholder="Ej. Terapia para adolescentes" />}
-        </Field>
-        <Field label="Descripción" error={errors.description?.message} hint="Una o dos frases claras. Se muestra en la web.">
-          {(p) => <Textarea {...p} {...register("description")} rows={3} />}
-        </Field>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Duración (minutos)" error={errors.durationMinutes?.message}>
-            {(p) => <Input {...p} {...register("durationMinutes", { valueAsNumber: true })} type="number" inputMode="numeric" min={15} step={5} />}
+      <form id="service-form" onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={isSubmitting}>
+        <fieldset disabled={isSubmitting} className="min-w-0 space-y-6">
+          <Field label="Nombre" complete={!!touchedFields.name} error={errors.name?.message}>
+            {(p) => <Input {...p} {...register("name")} maxLength={120} placeholder="Ej. Terapia para adolescentes" />}
           </Field>
-          <Field label="Precio (USD)" error={errors.price?.message}>
-            {(p) => <Input {...p} {...register("price", { valueAsNumber: true })} type="number" inputMode="decimal" min={0} step={1} />}
+          <Field label="Descripción" complete={!!touchedFields.description} error={errors.description?.message} hint="Una o dos frases claras. Se muestra en la web.">
+            {(p) => <Textarea {...p} {...register("description")} rows={3} maxLength={1000} />}
           </Field>
-        </div>
-        <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-linen bg-white p-4 text-sm">
-          <input type="checkbox" {...register("active")} className="size-4 accent-navy" />
-          <span>Visible en la web y disponible para reservar</span>
-        </label>
-        {error && <Alert tone="error">{error}</Alert>}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Field label="Duración (minutos)" complete={!!touchedFields.durationMinutes} error={errors.durationMinutes?.message}>
+              {(p) => <Input {...p} {...register("durationMinutes", { valueAsNumber: true })} type="number" inputMode="numeric" min={15} step={5} />}
+            </Field>
+            <Field label="Precio (USD)" complete={!!touchedFields.price} error={errors.price?.message}>
+              {(p) => <Input {...p} {...register("price", { valueAsNumber: true })} type="number" inputMode="decimal" min={0} step={1} />}
+            </Field>
+          </div>
+          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-linen bg-white p-4 text-sm">
+            <input type="checkbox" {...register("active")} className="size-4 accent-navy" />
+            <span>Visible en la web y disponible para reservar</span>
+          </label>
+        </fieldset>
+        {error && <Alert className="mt-4" tone="error">{error}</Alert>}
       </form>
     </Dialog>
   );
